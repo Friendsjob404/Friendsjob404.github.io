@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FriendsJob | سامانه آنلاین رفع اشکال</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f6fb;color:#172033}
+header{background:linear-gradient(130deg,#142c55,#245e91);color:#fff;padding:34px 18px;text-align:center}
+header h1{font-size:clamp(25px,5vw,40px);margin:8px 0}header p{margin:8px 0;color:#dcecff}
+main{max-width:980px;margin:24px auto;padding:0 14px}.card{background:white;border:1px solid #e3e9f2;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #1720330b}
+h2{font-size:20px;margin:0 0 14px;color:#1b416e}.muted{color:#64748b;font-size:14px;line-height:1.9}
+.row{display:flex;gap:10px;flex-wrap:wrap}input,select,textarea{font:inherit;padding:12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;margin:6px 0;background:#fff}
+button,.btn{font:inherit;border:0;border-radius:10px;padding:12px 18px;background:#1f5f99;color:white;cursor:pointer;text-decoration:none;display:inline-block;margin:5px 0}
+button.secondary{background:#e8eff8;color:#19446e}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+canvas{width:100%;height:300px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;touch-action:none}
+footer{text-align:center;color:#718096;padding:24px;font-size:13px}
+</style></head>
+<body>
+<header><div>خوش آمدید</div><h1>سامانه آنلاین رفع اشکال</h1><p>FriendsJob</p><p>فضایی برای یادگیری، پرسش و پاسخ و همراهی در مسیر درس</p></header>
+<main>
+<section class="card"><h2>به FriendsJob خوش آمدید</h2><p class="muted">این نسخه، پیش‌نمایش اولیه سامانه است. می‌توانید بخش‌های نمایشی را امتحان کنید. برای استفاده واقعی چندنفره، ورود امن، کلاس زنده و ذخیره‌سازی فایل‌ها باید سرور و پایگاه داده راه‌اندازی شود.</p>
+<div class="tabs"><button onclick="show('login')">ورود نمایشی</button><button class="secondary" onclick="show('class')">کلاس نمونه</button><button class="secondary" onclick="show('about')">درباره سامانه</button></div></section>
+<section id="login" class="card panel active"><h2>ورود به سامانه</h2><div class="grid"><div><label>شماره دانشجویی</label><input id="student" placeholder="شماره دانشجویی (آزمایشی)"></div><div><label>رمز عبور</label><input id="password" type="password" placeholder="رمز نمایشی"></div></div><button onclick="demoLogin()">ورود نمایشی</button><p class="muted" id="loginmsg">این فرم فعلاً ورود واقعی انجام نمی‌دهد؛ اطلاعات واقعی خود را وارد نکنید.</p></section>
+<section id="class" class="card panel"><h2>کلاس نمونه و تخته یادداشت</h2><p class="muted">تخته زیر در همین مرورگر کار می‌کند و نوشته‌ها برای دیگران همگام‌سازی نمی‌شوند.</p><div class="row"><input id="note" placeholder="متن خود را بنویسید..." style="flex:1;min-width:190px"><button onclick="addText()">افزودن متن</button><button class="secondary" onclick="clearBoard()">پاک کردن</button></div><canvas id="board"></canvas><h2 style="margin-top:20px">انتخاب فایل برای پیش‌نمایش</h2><input id="files" type="file" multiple accept="video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,image/*"><div id="filelist" class="muted"></div><p class="muted">فایل‌ها فقط در دستگاه شما انتخاب می‌شوند؛ هنوز برای سایر دانشجویان بارگذاری یا ذخیره نمی‌شوند.</p></section>
+<section id="about" class="card panel"><h2>امکانات برنامه‌ریزی‌شده</h2><div class="grid"><div class="card"><b>کلاس آنلاین</b><p class="muted">ارتباط زنده صوتی و تصویری برای کلاس‌ها</p></div><div class="card"><b>تخته هوشمند</b><p class="muted">نوشتن و رسم با موبایل و رایانه</p></div><div class="card"><b>فایل‌های آموزشی</b><p class="muted">دسترسی به ویدئوها و جزوه‌ها</p></div><div class="card"><b>پنل استاد و دانشجو</b><p class="muted">مدیریت کلاس‌ها و کاربران</p></div></div></section>
+</main><footer>FriendsJob · سامانه آنلاین رفع اشکال</footer>
+<script>
+function show(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function demoLogin(){let s=document.getElementById('student').value.trim();document.getElementById('loginmsg').textContent=s?'ورود نمایشی انجام شد؛ این حساب واقعی نیست.':'لطفاً یک شماره آزمایشی وارد کنید.'}
+const c=document.getElementById('board'),ctx=c.getContext('2d');let drawing=false;
+function resize(){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=300*d;ctx.scale(d,d);ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#1f5f99'}
+resize();window.addEventListener('resize',resize);
+function pos(e){const r=c.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+c.addEventListener('pointerdown',e=>{drawing=true;c.setPointerCapture(e.pointerId);let p=pos(e);ctx.beginPath();ctx.moveTo(...p)});
+c.addEventListener('pointermove',e=>{if(!drawing)return;ctx.lineTo(...pos(e));ctx.stroke()});
+['pointerup','pointercancel','pointerleave'].forEach(n=>c.addEventListener(n,()=>drawing=false));
+function addText(){let t=document.getElementById('note').value.trim();if(!t)return;ctx.font='18px Tahoma';ctx.fillStyle='#172033';ctx.fillText(t,16,30+Math.random()*220);document.getElementById('note').value=''}
+function clearBoard(){ctx.clearRect(0,0,c.width,c.height)}
+document.getElementById('files').addEventListener('change',e=>{let f=[...e.target.files];document.getElementById('filelist').innerHTML=f.length?f.map(x=>'• '+x.name+' ('+Math.round(x.size/1024)+' KB)').join('<br>'):'فایلی انتخاب نشده است'})
+</script></body></html>

@@ -132,10 +132,36 @@ $('loginBtn').onclick=async()=>{
  finally{$('loginBtn').disabled=false;}
 };
 $('signupBtn').onclick=async()=>{
- clearStatus('signupStatus');const id=normalizeId($('regStudent').value),name=$('regName').value.trim(),pw=$('regPassword').value;
- if(!/^[0-9A-Za-z_-]{3,30}$/.test(id)||name.length<3||pw.length<8||pw!==$('regPassword2').value){status('signupStatus','اطلاعات را بررسی کنید؛ رمز باید حداقل ۸ کاراکتر باشد و تکرار آن یکسان باشد.','error');return;}
- try{const {data,error}=await sb.auth.signUp({email:emailFor(id),password:pw,options:{data:{student_id:id,full_name:name}}});if(error)throw error;if(data.session){await enterApp(data.user);status('signupStatus','ثبت‌نام موفق بود.','ok')}else status('signupStatus','ثبت‌نام ثبت شد؛ اکنون وارد شوید.','ok')}
- catch(e){status('signupStatus','ثبت‌نام انجام نشد: '+e.message,'error')}
+ clearStatus('signupStatus');
+ const id=normalizeId($('regStudent').value);
+ const name=$('regName').value.trim();
+ const pw=$('regPassword').value;
+
+ if(!/^[0-9A-Za-z_-]{3,30}$/.test(id)||name.length<3||pw.length<8||pw!==$('regPassword2').value){
+  status('signupStatus','اطلاعات را بررسی کنید؛ رمز باید حداقل ۸ کاراکتر باشد و تکرار آن یکسان باشد.','error');
+  return;
+ }
+
+ try{
+  const {data,error}=await sb.auth.signUp({
+   email:emailFor(id),
+   password:pw,
+   options:{data:{student_id:id,full_name:name}}
+  });
+
+  if(error)throw error;
+
+  if(data.session){
+   await sb.auth.signOut();
+  }
+
+  status('signupStatus','ثبت‌نام موفق بود. حالا از قسمت ورود به سامانه وارد حساب خود شوید.','ok');
+  $('loginStudent').value=id;
+  $('loginPassword').value='';
+
+ }catch(e){
+  status('signupStatus','ثبت‌نام انجام نشد: '+e.message,'error');
+ }
 };
 $('createClassBtn').onclick=async()=>{
  clearStatus('createStatus');const name=$('className').value.trim();if(!name){status('createStatus','نام کلاس را وارد کنید.','error');return;}

@@ -1,377 +1,170 @@
-
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FriendsJob | سامانه آنلاین رفع اشکال</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f6fb;color:#172033}
-header{background:linear-gradient(130deg,#142c55,#245e91);color:#fff;padding:34px 18px;text-align:center}
-header h1{font-size:clamp(25px,5vw,40px);margin:8px 0}
-header p{margin:8px 0;color:#dcecff}
-main{max-width:980px;margin:24px auto;padding:0 14px}
-.card{background:white;border:1px solid #e3e9f2;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #1720330b}
-h2{font-size:20px;margin:0 0 14px;color:#1b416e}
-.muted{color:#64748b;font-size:14px;line-height:1.9}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-input,select,textarea{font:inherit;padding:12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;margin:6px 0;background:#fff}
-button,.btn{font:inherit;border:0;border-radius:10px;padding:12px 18px;background:#1f5f99;color:white;cursor:pointer;text-decoration:none;display:inline-block;margin:5px 0}
-button:disabled{opacity:.6;cursor:not-allowed}
-button.secondary{background:#e8eff8;color:#19446e}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.panel{display:none}.panel.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-canvas{display:block;width:100%;height:300px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;touch-action:none}
-footer{text-align:center;color:#718096;padding:24px;font-size:13px}
-.notice{padding:12px;border-radius:10px;background:#eef5fc;color:#19446e;line-height:1.9;font-size:13px;margin:10px 0}
-.status{padding:11px 13px;border-radius:10px;margin-top:12px;line-height:1.8;font-size:14px;display:none}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f6fb;color:#172033}
+header{background:linear-gradient(130deg,#142c55,#245e91);color:#fff;padding:28px 16px;text-align:center}
+header h1{font-size:clamp(24px,5vw,38px);margin:8px 0}header p{margin:8px 0;color:#dcecff}
+main{max-width:980px;margin:22px auto;padding:0 14px}.card{background:#fff;border:1px solid #e3e9f2;border-radius:17px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #1720330b}
+h2{font-size:20px;margin:0 0 14px;color:#1b416e}.muted{color:#64748b;font-size:14px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+input{font:inherit;padding:12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;margin:6px 0;background:#fff}
+button{font:inherit;border:0;border-radius:10px;padding:12px 17px;background:#1f5f99;color:white;cursor:pointer;margin:5px 0}
+button.secondary{background:#e8eff8;color:#19446e}button:disabled{opacity:.6}
+.status{padding:11px;border-radius:10px;margin-top:10px;line-height:1.8;font-size:14px;display:none}
 .status.show{display:block}.status.error{background:#fff0f0;color:#a12626}.status.ok{background:#eaf8ef;color:#176536}
 .userbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef5fc;padding:12px;border-radius:12px;margin:12px 0}
-.small{font-size:12px}
+.hidden{display:none!important}canvas{display:block;width:100%;height:300px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;touch-action:none}
+.notice{padding:12px;border-radius:10px;background:#eef5fc;color:#19446e;line-height:1.9;font-size:13px;margin:10px 0}
+footer{text-align:center;color:#718096;padding:24px;font-size:13px}
 </style>
 </head>
 <body>
-<header>
-<div>خوش آمدید</div>
-<h1>سامانه آنلاین رفع اشکال</h1>
-<p>FriendsJob</p>
-<p>فضایی برای یادگیری، پرسش و پاسخ و همراهی در مسیر درس</p>
-</header>
+<header><div>خوش آمدید</div><h1>سامانه آنلاین رفع اشکال</h1><p>FriendsJob</p><p>فضایی برای یادگیری، پرسش و پاسخ و همراهی در مسیر درس</p></header>
 <main>
 <section class="card">
-<h2>به FriendsJob خوش آمدید</h2>
-<p class="muted">برای استفاده از حساب کاربری، ثبت‌نام کنید یا وارد شوید. تخته و انتخاب فایل در این نسخه هنوز محلی هستند و با سایر کاربران همگام‌سازی نمی‌شوند.</p>
-<div id="userbar" class="userbar" hidden>
-<div><b id="userlabel">کاربر واردشده</b><div class="muted small" id="userrole"></div></div>
-<button class="secondary" id="logoutBtn" type="button">خروج از حساب</button>
-</div>
-<div class="tabs">
-<button type="button" onclick="show('account')">ثبت‌نام و ورود</button>
-<button type="button" class="secondary" onclick="show('class')">کلاس نمونه</button>
-<button type="button" class="secondary" onclick="show('about')">درباره سامانه</button>
-</div>
+  <div id="userbar" class="userbar hidden"><div><b id="userlabel">کاربر</b><div class="muted" id="userrole"></div></div><button class="secondary" id="logoutBtn">خروج از حساب</button></div>
+  <div id="accountArea">
+    <h2>ورود به FriendsJob</h2>
+    <div class="notice">اگر حساب ندارید، ابتدا ثبت‌نام کنید. برای ورود از شماره دانشجویی و رمز عبور خود استفاده کنید.</div>
+    <h3>ورود</h3>
+    <div class="grid"><input id="loginStudent" placeholder="شماره دانشجویی" autocomplete="username"><input id="loginPassword" type="password" placeholder="رمز عبور" autocomplete="current-password"></div>
+    <button id="loginBtn">ورود به سامانه</button><div id="loginStatus" class="status"></div>
+    <hr style="border:0;border-top:1px solid #e3e9f2;margin:20px 0">
+    <h3>ثبت‌نام</h3>
+    <div class="grid"><input id="regStudent" placeholder="شماره دانشجویی"><input id="regName" placeholder="نام و نام خانوادگی"><input id="regPassword" type="password" placeholder="رمز عبور (حداقل ۸ کاراکتر)"><input id="regPassword2" type="password" placeholder="تکرار رمز عبور"></div>
+    <button id="signupBtn">ثبت‌نام</button><div id="signupStatus" class="status"></div>
+  </div>
+  <div id="waitArea" class="hidden">
+    <h2>در انتظار مدیر</h2>
+    <p class="muted">هنوز مدیر وارد کلاس نشده است. به محض ورود مدیر، امکان ورود به کلاس فعال می‌شود.</p>
+    <div id="waitStatus" class="status show">در حال بررسی وضعیت مدیر...</div>
+    <div id="joinArea" class="hidden"><h3>ورود به کلاس</h3><input id="classCode" placeholder="کد کلاس را وارد کنید"><button id="joinBtn">ورود به کلاس</button><div id="joinStatus" class="status"></div></div>
+  </div>
+  <div id="ownerArea" class="hidden">
+    <h2>مدیریت کلاس</h2><p class="muted">مدیر وارد سامانه شده است. تا زمانی که در حساب خود بمانید، کلاس برای اعضا باز خواهد بود.</p>
+    <div id="ownerClassInfo" class="notice hidden"></div>
+    <div id="createArea"><input id="className" placeholder="نام کلاس"><button id="createClassBtn">ساخت کلاس</button><div id="createStatus" class="status"></div></div>
+  </div>
 </section>
-<section id="account" class="card panel active">
-<h2>ساخت حساب دانشجویی</h2>
-<div class="notice">برای ثبت‌نام، شماره دانشجویی، نام و نام خانوادگی و یک رمز عبور وارد کنید. رمز عبور باید حداقل ۸ کاراکتر باشد. در این روش ایمیل واقعی از شما خواسته نمی‌شود.</div>
-<div class="grid">
-<div><label for="regStudent">شماره دانشجویی</label><input id="regStudent" autocomplete="username" inputmode="numeric" placeholder="شماره دانشجویی"></div>
-<div><label for="regName">نام و نام خانوادگی</label><input id="regName" autocomplete="name" placeholder="نام و نام خانوادگی"></div>
-<div><label for="regPassword">رمز عبور</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر"></div>
-<div><label for="regPassword2">تکرار رمز عبور</label><input id="regPassword2" type="password" autocomplete="new-password" placeholder="تکرار رمز عبور"></div>
-</div>
-<button type="button" id="signupBtn">ثبت‌نام</button>
-<div id="signupStatus" class="status" role="status"></div>
-<hr style="border:0;border-top:1px solid #e3e9f2;margin:22px 0">
-<h2>ورود به حساب</h2>
-<div class="grid">
-<div><label for="loginStudent">شماره دانشجویی</label><input id="loginStudent" autocomplete="username" inputmode="numeric" placeholder="شماره دانشجویی"></div>
-<div><label for="loginPassword">رمز عبور</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="رمز عبور"></div>
-</div>
-<button type="button" id="loginBtn">ورود</button>
-<div id="loginStatus" class="status" role="status"></div>
-<p class="muted small">اگر قبلاً حسابی با نسخه نمایشی ساخته‌اید، آن حساب به ورود واقعی تبدیل نشده است و باید ثبت‌نام واقعی انجام دهید.</p>
+<section id="classArea" class="card hidden">
+  <h2 id="classTitle">کلاس FriendsJob</h2><p id="classDescription" class="muted"></p>
+  <h3>تخته یادداشت</h3>
+  <div class="grid"><input id="note" placeholder="متن خود را بنویسید..."><button id="addTextBtn">افزودن متن</button><button class="secondary" id="clearBoardBtn">پاک کردن تخته</button></div>
+  <canvas id="board"></canvas>
+  <h3 style="margin-top:20px">انتخاب فایل</h3>
+  <input id="files" type="file" multiple accept="video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,image/*">
+  <div id="filelist" class="muted"></div>
+  <p class="muted">توجه: در این نسخه تخته و انتخاب فایل فقط روی همین دستگاه هستند و هنوز با دستگاه سایر اعضا همگام‌سازی یا در فضای ابری ذخیره نمی‌شوند.</p>
 </section>
-
-<section id="class" class="card panel">
-<h2>کلاس نمونه و تخته یادداشت</h2>
-<p class="muted">تخته زیر در همین مرورگر کار می‌کند و نوشته‌ها برای دیگران همگام‌سازی نمی‌شوند.</p>
-<div class="row">
-<input id="note" placeholder="متن خود را بنویسید..." style="flex:1;min-width:190px">
-<button type="button" id="addTextBtn">افزودن متن</button>
-<button type="button" class="secondary" id="clearBoardBtn">پاک کردن</button>
-</div>
-<canvas id="board"></canvas>
-<h2 style="margin-top:20px">انتخاب فایل برای پیش‌نمایش</h2>
-<input id="files" type="file" multiple accept="video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,image/*">
-<div id="filelist" class="muted"></div>
-<p class="muted">فایل‌ها فقط در دستگاه شما انتخاب می‌شوند؛ هنوز برای سایر دانشجویان بارگذاری یا ذخیره نمی‌شوند.</p>
-</section>
-
-<section id="about" class="card panel">
-<h2>امکانات برنامه‌ریزی‌شده</h2>
-<div class="grid">
-<div class="card"><b>کلاس آنلاین</b><p class="muted">ارتباط زنده صوتی و تصویری برای کلاس‌ها</p></div>
-<div class="card"><b>تخته هوشمند</b><p class="muted">نوشتن و رسم با موبایل و رایانه</p></div>
-<div class="card"><b>فایل‌های آموزشی</b><p class="muted">دسترسی به ویدئوها و جزوه‌ها</p></div>
-<div class="card"><b>پنل استاد و دانشجو</b><p class="muted">مدیریت کلاس‌ها و کاربران</p></div>
-</div>
-</section>
+<section class="card"><h2>درباره FriendsJob</h2><p class="muted">سامانه آنلاین رفع اشکال برای ساخت کلاس و همراهی در مسیر یادگیری.</p></section>
 </main>
 <footer>FriendsJob · سامانه آنلاین رفع اشکال</footer>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/*
-FriendsJob / Supabase
-فقط کلید عمومی Publishable در این فایل قرار می‌گیرد.
-هرگز کلید Secret را در کد مرورگر قرار ندهید.
-*/
-const SUPABASE_URL = 'https://etuqrgqeeysdrhfswkri.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_3Y4-CtpzqH9ziYXbdLPhZA_7HUJbgXy';
-
-const supabaseReady = !!(window.supabase && window.supabase.createClient);
-const supabaseClient = supabaseReady
-? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
-: null;
-
-function show(id){
-document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-}
-function normalizeStudentId(value){
-return String(value || '').trim()
-.replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
-.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
-}
-function studentEmail(studentId){
-return 's' + studentId + '@students.friendsjob404.github.io';
-}
-function setStatus(id, message, type){
-const el=document.getElementById(id);
-el.textContent=message;
-el.className='status show ' + (type || '');
-}
-function clearStatus(id){
-const el=document.getElementById(id);
-el.textContent='';
-el.className='status';
-}
-function setBusy(buttonId, busy){
-const b=document.getElementById(buttonId);
-if(!b.dataset.originalText) b.dataset.originalText=b.textContent;
-b.disabled=busy;
-b.textContent=busy ? 'لطفاً صبر کنید...' : b.dataset.originalText;
-}
-function validateStudentId(studentId){
-return /^[0-9A-Za-z_-]{3,30}$/.test(studentId);
-}
+const SUPABASE_URL='https://etuqrgqeeysdrhfswkri.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_3Y4-CtpzqH9ziYXbdLPhZA_7HUJbgXy';
+const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null,currentProfile=null,currentClass=null,ownerTimer=null,memberTimer=null,checking=false;
+const $=id=>document.getElementById(id);
+function normalizeId(v){return String(v||'').trim().replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))}
+function emailFor(id){return 's'+id+'@students.friendsjob404.github.io'}
+function status(id,msg,type=''){const e=$(id);e.textContent=msg;e.className='status show '+type}
+function clearStatus(id){$(id).textContent='';$(id).className='status'}
+function showAccount(){ $('accountArea').classList.remove('hidden');$('waitArea').classList.add('hidden');$('ownerArea').classList.add('hidden');$('classArea').classList.add('hidden');$('userbar').classList.add('hidden');}
+function showWait(){ $('accountArea').classList.add('hidden');$('waitArea').classList.remove('hidden');$('ownerArea').classList.add('hidden');$('classArea').classList.add('hidden');$('userbar').classList.remove('hidden');$('joinArea').classList.add('hidden');status('waitStatus','مدیر هنوز آنلاین نیست؛ منتظر بمانید.');}
+function showOwner(){ $('accountArea').classList.add('hidden');$('waitArea').classList.add('hidden');$('ownerArea').classList.remove('hidden');$('classArea').classList.remove('hidden');$('userbar').classList.remove('hidden');}
+function showMemberClass(){ $('accountArea').classList.add('hidden');$('waitArea').classList.add('hidden');$('ownerArea').classList.add('hidden');$('classArea').classList.remove('hidden');$('userbar').classList.remove('hidden');}
 async function loadProfile(user){
-const {data,error}=await supabaseClient
-.from('profiles')
-.select('student_id, full_name, role')
-.eq('id',user.id)
-.single();
-if(error) throw error;
-document.getElementById('userbar').hidden=false;
-document.getElementById('userlabel').textContent=data.full_name || 'دانشجو';
-document.getElementById('userrole').textContent='شماره دانشجویی: '+(data.student_id || '—')+' · نقش: '+(data.role || 'student');
+ const {data,error}=await sb.from('profiles').select('student_id,full_name,role').eq('id',user.id).single();
+ if(error)throw error;currentProfile=data;currentUser=user;
+ $('userlabel').textContent=data.full_name||'کاربر';$('userrole').textContent='شماره دانشجویی: '+(data.student_id||'—')+' · نقش: '+data.role;
+ $('userbar').classList.remove('hidden');
 }
-async function refreshSession(){
-if(!supabaseClient) return;
-const {data,error}=await supabaseClient.auth.getSession();
-if(error) return;
-if(data.session){
-try{await loadProfile(data.session.user);}
-catch(e){document.getElementById('userbar').hidden=true;}
-}else{
-document.getElementById('userbar').hidden=true;
+async function heartbeat(){const {error}=await sb.rpc('manager_heartbeat');if(error)throw error;}
+async function leaveManager(){if(ownerTimer){clearInterval(ownerTimer);ownerTimer=null;}try{await sb.rpc('manager_leave')}catch(e){}}
+async function managerOnline(){const {data,error}=await sb.rpc('is_manager_online');if(error)throw error;return data===true;}
+async function openOwner(){
+ await heartbeat();if(ownerTimer)clearInterval(ownerTimer);
+ ownerTimer=setInterval(()=>heartbeat().catch(e=>console.warn('heartbeat',e)),15000);
+ $('accountArea').classList.add('hidden');$('waitArea').classList.add('hidden');$('ownerArea').classList.remove('hidden');$('classArea').classList.add('hidden');
+ const {data,error}=await sb.from('classes').select('id,name,class_code').eq('owner_id',currentUser.id).order('created_at',{ascending:true}).limit(1);
+ if(error)throw error;
+ if(data&&data.length){currentClass=data[0];$('ownerClassInfo').textContent='کلاس فعال: '+currentClass.name+' | کد عضویت: '+currentClass.class_code;$('ownerClassInfo').classList.remove('hidden');$('createArea').classList.add('hidden');$('classTitle').textContent=currentClass.name;$('classDescription').textContent='کد عضویت کلاس: '+currentClass.class_code;$('classArea').classList.remove('hidden');}
+ else{$('ownerClassInfo').classList.add('hidden');$('createArea').classList.remove('hidden');}
 }
-}
-
-
-document.getElementById('signupBtn').addEventListener('click', async ()=>{
-  clearStatus('signupStatus');
-  if(!supabaseClient){
-    setStatus('signupStatus','ارتباط با سرویس احراز هویت برقرار نشد. اینترنت و بارگذاری کتابخانه را بررسی کنید.','error');
-    return;
-  }
-
-  const studentId=normalizeStudentId(document.getElementById('regStudent').value);
-  const fullName=document.getElementById('regName').value.trim();
-  const password=document.getElementById('regPassword').value;
-  const password2=document.getElementById('regPassword2').value;
-
-  if(!validateStudentId(studentId)){
-    setStatus('signupStatus','شماره دانشجویی باید ۳ تا ۳۰ کاراکتر و شامل حروف انگلیسی، عدد، خط تیره یا زیرخط باشد.','error');
-    return;
-  }
-  if(fullName.length<3){
-    setStatus('signupStatus','نام و نام خانوادگی را کامل وارد کنید.','error');
-    return;
-  }
-  if(password.length<8){
-    setStatus('signupStatus','رمز عبور باید حداقل ۸ کاراکتر باشد.','error');
-    return;
-  }
-  if(password!==password2){
-    setStatus('signupStatus','تکرار رمز عبور با رمز اصلی یکسان نیست.','error');
-    return;
-  }
-
-  setBusy('signupBtn',true,'در حال ثبت‌نام...');
+async function memberStatusLoop(){
+ if(memberTimer)clearInterval(memberTimer);
+ const check=async()=>{
+  if(!currentUser||currentProfile?.role==='owner')return;
   try{
-    const {data,error}=await supabaseClient.auth.signUp({
-      email:studentEmail(studentId),
-      password,
-      options:{data:{student_id:studentId,full_name:fullName}}
-    });
-    if(error) throw error;
-
-    if(data.session){
-      try{
-        await loadProfile(data.user);
-      }catch(profileError){
-        setStatus('signupStatus','حساب ایجاد شد، اما دریافت پروفایل کامل نشد. لطفاً یک بار خارج و دوباره وارد شوید.','error');
-        return;
-      }
-      setStatus('signupStatus','ثبت‌نام با موفقیت انجام شد و وارد حساب شدید.','ok');
-    }else{
-      setStatus('signupStatus','درخواست ثبت‌نام ثبت شد، اما نشست ورود ساخته نشد. تنظیم تأیید ایمیل در Supabase را دوباره بررسی کنید.','error');
-    }
-  }catch(e){
-    const msg=(e && e.message) ? e.message : 'خطای نامشخص';
-    if(/duplicate key|unique constraint|profiles_student_id_unique/i.test(msg)){
-      setStatus('signupStatus','این شماره دانشجویی قبلاً ثبت شده است. از بخش ورود استفاده کنید.','error');
-    }else{
-      setStatus('signupStatus','ثبت‌نام انجام نشد: '+msg,'error');
-    }
-  }finally{
-    setBusy('signupBtn',false);
-  }
-});
-
-document.getElementById('loginBtn').addEventListener('click', async ()=>{
-  clearStatus('loginStatus');
-  if(!supabaseClient){
-    setStatus('loginStatus','ارتباط با سرویس احراز هویت برقرار نشد. اینترنت و بارگذاری کتابخانه را بررسی کنید.','error');
-    return;
-  }
-
-  const studentId=normalizeStudentId(document.getElementById('loginStudent').value);
-  const password=document.getElementById('loginPassword').value;
-
-  if(!validateStudentId(studentId)){
-    setStatus('loginStatus','شماره دانشجویی معتبر وارد کنید.','error');
-    return;
-  }
-  if(!password){
-    setStatus('loginStatus','رمز عبور را وارد کنید.','error');
-    return;
-  }
-
-  setBusy('loginBtn',true,'در حال ورود...');
-  try{
-    const {data,error}=await supabaseClient.auth.signInWithPassword({
-      email:studentEmail(studentId),
-      password
-    });
-    if(error) throw error;
-    await loadProfile(data.user);
-    setStatus('loginStatus','با موفقیت وارد FriendsJob شدید.','ok');
-  }catch(e){
-    setStatus('loginStatus','ورود انجام نشد. شماره دانشجویی و رمز عبور را بررسی کنید.','error');
-  }finally{
-    setBusy('loginBtn',false);
-  }
-});
-
-document.getElementById('logoutBtn').addEventListener('click',async ()=>{
-  if(!supabaseClient)return;
-  const {error}=await supabaseClient.auth.signOut();
-  if(error){
-    alert('خروج انجام نشد: '+error.message);
-    return;
-  }
-  document.getElementById('userbar').hidden=true;
-  setStatus('loginStatus','از حساب خارج شدید.','ok');
-});
-
-if(supabaseClient){
-  supabaseClient.auth.onAuthStateChange((_event,session)=>{
-    if(!session){
-      document.getElementById('userbar').hidden=true;
-    }else{
-      setTimeout(()=>loadProfile(session.user).catch(()=>{}),0);
-    }
-  });
-  refreshSession();
+   const online=await managerOnline();
+   if(!online){showWait();return;}
+   status('waitStatus','مدیر آنلاین است. می‌توانید وارد کلاس شوید.','ok');$('joinArea').classList.remove('hidden');
+   const {data:membership,error}=await sb.from('class_members').select('class_id').eq('student_id',currentUser.id).limit(1);
+   if(error)throw error;
+   if(membership?.length){
+    const {data:cls,error:ce}=await sb.from('classes').select('id,name,class_code').eq('id',membership[0].class_id).single();
+    if(ce)throw ce;currentClass=cls;$('classTitle').textContent=cls.name;$('classDescription').textContent='به کلاس خوش آمدید.';showMemberClass();
+   }
+  }catch(e){status('waitStatus','بررسی وضعیت مدیر با خطا روبه‌رو شد: '+e.message,'error');}
+ };
+ await check();memberTimer=setInterval(check,5000);
 }
-
-// تخته یادداشت نمایشی و محلی
-const c=document.getElementById('board');
-const ctx=c.getContext('2d');
-let drawing=false;
-
-function resizeBoard(){
-  const old=document.createElement('canvas');
-  old.width=c.width;
-  old.height=c.height;
-  old.getContext('2d').drawImage(c,0,0);
-
-  const r=c.getBoundingClientRect();
-  const d=window.devicePixelRatio||1;
-
-  c.width=Math.max(1,Math.round(r.width*d));
-  c.height=Math.round(300*d);
-
-  ctx.setTransform(d,0,0,d,0,0);
-  ctx.lineWidth=3;
-  ctx.lineCap='round';
-  ctx.strokeStyle='#1f5f99';
-
-  if(old.width && old.height){
-    ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,300);
-  }
+async function enterApp(user){
+ if(checking)return;checking=true;
+ try{
+  await loadProfile(user);
+  if(currentProfile.role==='owner')await openOwner();
+  else await memberStatusLoop();
+ }catch(e){showAccount();status('loginStatus','ورود انجام شد، اما آماده‌سازی کلاس خطا داد: '+e.message,'error');}
+ finally{checking=false;}
 }
-
-resizeBoard();
-window.addEventListener('resize',resizeBoard);
-
-function pos(e){
-  const r=c.getBoundingClientRect();
-  return [e.clientX-r.left,e.clientY-r.top];
+$('loginBtn').onclick=async()=>{
+ clearStatus('loginStatus');const id=normalizeId($('loginStudent').value),pw=$('loginPassword').value;
+ if(!/^[0-9A-Za-z_-]{3,30}$/.test(id)||!pw){status('loginStatus','شماره دانشجویی و رمز عبور را کامل وارد کنید.','error');return;}
+ $('loginBtn').disabled=true;
+ try{const {data,error}=await sb.auth.signInWithPassword({email:emailFor(id),password:pw});if(error)throw error;await enterApp(data.user);}
+ catch(e){status('loginStatus','ورود انجام نشد: '+e.message,'error');}
+ finally{$('loginBtn').disabled=false;}
+};
+$('signupBtn').onclick=async()=>{
+ clearStatus('signupStatus');const id=normalizeId($('regStudent').value),name=$('regName').value.trim(),pw=$('regPassword').value;
+ if(!/^[0-9A-Za-z_-]{3,30}$/.test(id)||name.length<3||pw.length<8||pw!==$('regPassword2').value){status('signupStatus','اطلاعات را بررسی کنید؛ رمز باید حداقل ۸ کاراکتر باشد و تکرار آن یکسان باشد.','error');return;}
+ try{const {data,error}=await sb.auth.signUp({email:emailFor(id),password:pw,options:{data:{student_id:id,full_name:name}}});if(error)throw error;if(data.session){await enterApp(data.user);status('signupStatus','ثبت‌نام موفق بود.','ok')}else status('signupStatus','ثبت‌نام ثبت شد؛ اکنون وارد شوید.','ok')}
+ catch(e){status('signupStatus','ثبت‌نام انجام نشد: '+e.message,'error')}
+};
+$('createClassBtn').onclick=async()=>{
+ clearStatus('createStatus');const name=$('className').value.trim();if(!name){status('createStatus','نام کلاس را وارد کنید.','error');return;}
+ try{const {data,error}=await sb.rpc('create_class',{p_name:name});if(error)throw error;const result=Array.isArray(data)?data[0]:data;currentClass={id:result.class_id,name,class_code:result.class_code};$('ownerClassInfo').textContent='کلاس فعال: '+name+' | کد عضویت: '+result.class_code;$('ownerClassInfo').classList.remove('hidden');$('createArea').classList.add('hidden');$('classTitle').textContent=name;$('classDescription').textContent='کد عضویت کلاس: '+result.class_code;$('classArea').classList.remove('hidden');status('createStatus','کلاس با موفقیت ساخته شد.','ok')}
+ catch(e){status('createStatus','ساخت کلاس انجام نشد: '+e.message,'error')}
+};
+$('joinBtn').onclick=async()=>{
+ clearStatus('joinStatus');const code=$('classCode').value.trim();if(!code){status('joinStatus','کد کلاس را وارد کنید.','error');return;}
+ try{const {data,error}=await sb.rpc('join_class',{p_code:code});if(error)throw error;status('joinStatus',data||'عضویت موفق بود.','ok');const {data:m,error:me}=await sb.from('class_members').select('class_id').eq('student_id',currentUser.id).limit(1);if(me)throw me;if(m?.length){const {data:c,error:ce}=await sb.from('classes').select('id,name').eq('id',m[0].class_id).single();if(ce)throw ce;currentClass=c;$('classTitle').textContent=c.name;$('classDescription').textContent='به کلاس خوش آمدید.';showMemberClass();}}
+ catch(e){status('joinStatus','ورود به کلاس انجام نشد: '+e.message,'error')}
+};
+$('logoutBtn').onclick=async()=>{
+ await leaveManager();if(memberTimer){clearInterval(memberTimer);memberTimer=null;}
+ const {error}=await sb.auth.signOut();if(error){alert('خروج انجام نشد: '+error.message);return;}
+ currentUser=null;currentProfile=null;currentClass=null;showAccount();
+};
+if(sb){
+ sb.auth.getSession().then(({data})=>{if(data.session)enterApp(data.session.user)});
+ sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){leaveManager();if(memberTimer)clearInterval(memberTimer);currentUser=null;currentProfile=null;showAccount();}});
 }
-
-c.addEventListener('pointerdown',e=>{
-  drawing=true;
-  c.setPointerCapture(e.pointerId);
-  const p=pos(e);
-  ctx.beginPath();
-  ctx.moveTo(p[0],p[1]);
-});
-
-c.addEventListener('pointermove',e=>{
-  if(!drawing)return;
-  const p=pos(e);
-  ctx.lineTo(p[0],p[1]);
-  ctx.stroke();
-});
-
-['pointerup','pointercancel','pointerleave'].forEach(n=>{
-  c.addEventListener(n,()=>drawing=false);
-});
-
-document.getElementById('addTextBtn').addEventListener('click',()=>{
-  const input=document.getElementById('note');
-  const t=input.value.trim();
-  if(!t)return;
-  ctx.font='18px Tahoma';
-  ctx.fillStyle='#172033';
-  ctx.fillText(t,16,30+Math.random()*220);
-  input.value='';
-});
-
-document.getElementById('clearBoardBtn').addEventListener('click',()=>{
-  ctx.clearRect(0,0,c.width,c.height);
-});
-
-document.getElementById('files').addEventListener('change',e=>{
-  const list=document.getElementById('filelist');
-  list.replaceChildren();
-
-  [...e.target.files].forEach(file=>{
-    const line=document.createElement('div');
-    line.textContent='• '+file.name+' ('+Math.round(file.size/1024)+' KB)';
-    list.appendChild(line);
-  });
-
-  if(!e.target.files.length){
-    list.textContent='فایلی انتخاب نشده است';
-  }
-});
+const c=$('board'),ctx=c.getContext('2d');let drawing=false;
+function resizeBoard(){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.max(1,Math.round(r.width*d));c.height=Math.round(300*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#1f5f99'}
+resizeBoard();window.addEventListener('resize',resizeBoard);
+function pos(e){const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+c.addEventListener('pointerdown',e=>{drawing=true;c.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(...p)});
+c.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(...p);ctx.stroke()});
+['pointerup','pointercancel','pointerleave'].forEach(n=>c.addEventListener(n,()=>drawing=false));
+$('addTextBtn').onclick=()=>{const t=$('note').value.trim();if(!t)return;ctx.font='18px Tahoma';ctx.fillStyle='#172033';ctx.fillText(t,16,30+Math.random()*220);$('note').value=''};
+$('clearBoardBtn').onclick=()=>ctx.clearRect(0,0,c.width,c.height);
+$('files').onchange=e=>{$('filelist').replaceChildren();[...e.target.files].forEach(f=>{const d=document.createElement('div');d.textContent='• '+f.name+' ('+Math.round(f.size/1024)+' KB)';$('filelist').appendChild(d)})};
 </script>
-</body>
-</html>
+</body></html>

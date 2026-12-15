@@ -201,6 +201,150 @@ resizeBoard();window.addEventListener('resize',resizeBoard);if('ResizeObserver' 
 
   checkClass();
 })();
-</script>
+// ===== گفت‌وگوی زنده کلاس FriendsJob =====
+(function () {
+  let chatChannel = null;
+  let activeChatClass = null;
+  let sending = false;
+
+  const sidePanel = document.querySelector('.side-panel');
+  if (!sidePanel) return;
+
+  const chatBlock = [...sidePanel.querySelectorAll('.side-block')]
+    .find(block => block.querySelector('h3')?.textContent.includes('گفت‌وگوی کلاس'));
+
+  if (!chatBlock) return;
+
+  chatBlock.innerHTML = `
+    <h3>گفت‌وگوی زنده کلاس</h3>
+    <div id="fjChatMessages" style="height:230px;overflow-y:auto;background:#f5f8fc;border-radius:9px;padding:10px;font-size:13px"></div>
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <input id="fjChatInput" placeholder="پیام خود را بنویسید..." style="margin:0;min-width:0">
+      <button id="fjChatSend" style="margin:0;white-space:nowrap">ارسال</button>
+    </div>
+    <div id="fjChatStatus" style="font-size:11px;color:#64748b;margin-top:6px"></div>
+  `;
+
+  const messages = document.getElementById('fjChatMessages');
+  const input = document.getElementById('fjChatInput');
+  const send = document.getElementById('fjChatSend');
+  const chatStatus = document.getElementById('fjChatStatus');
+
+  function addMessage(data) {
+    const row = document.createElement('div');
+    row.style.cssText = 'padding:7px;margin-bottom:6px;background:white;border-radius:8px';
+
+    const name = document.createElement('b');
+    name.textContent = data.full_name || 'کاربر';
+
+    const body = document.createElement('div');
+    body.textContent = data.message || '';
+
+    const time = document.createElement('small');
+    time.style.color = '#94a3b8';
+    time.textContent = new Date(data.sent_at || Date.now()).toLocaleTimeString('fa-IR', {
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
+    row.append(name, body, time);
+    messages.appendChild(row);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function stopChat() {
+    if (chatChannel) {
+      const old = chatChannel;
+      chatChannel = null;
+      activeChatClass = null;
+      sb.removeChannel(old);
+    }
+  }
+
+  function startChat() {
+    if (!currentUser || !currentClass?.id) return;
+    if (chatChannel && activeChatClass === currentClass.id) return;
+
+    stopChat();
+    messages.replaceChildren();
+    activeChatClass = currentClass.id;
+
+    chatChannel = sb.channel('friendsjob-chat-' + currentClass.id);
+
+    chatChannel
+      .on('broadcast', { event: 'new-message' }, ({ payload }) => {
+        if (payload) addMessage(payload);
+      })
+      .subscribe(status => {
+        if (status === 'SUBSCRIBED') {
+          chatStatus.textContent = 'گفت‌وگو متصل است.';
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          chatStatus.textContent = 'اتصال گفت‌وگو برقرار نشد.';
+        }
+      });
+  }
+
+  async function sendMessage() {
+    const message = input.value.trim();
+
+    if (!message || sending || !chatChannel) return;
+
+    sending = true;
+    send.disabled = true;
+
+    const payload = {
+      user_id: currentUser.id,
+      full_name: currentProfile?.full_name || 'کاربر',
+      message: message,
+      sent_at: new Date().toISOString()
+    };
+
+    try {
+      const result = await chatChannel.send({
+        type: 'broadcast',
+        event: 'new-message',
+        payload
+      });
+
+      if (result !== 'ok') throw new Error('ارسال پیام ناموفق بود.');
+
+      addMessage(payload);
+      input.value = '';
+      chatStatus.textContent = 'پیام ارسال شد.';
+    } catch (error) {
+      chatStatus.textContent = 'خطا در ارسال پیام: ' + error.message;
+    } finally {
+      sending = false;
+      send.disabled = false;
+    }
+  }
+
+  send.addEventListener('click', sendMessage);
+
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') sendMessage();
+  });
+
+  const classArea = document.getElementById('classArea');
+
+  const observer = new MutationObserver(() => {
+    if (classArea.classList.contains('hidden')) {
+      stopChat();
+    } else {
+      startChat();
+    }
+  });
+
+  observer.observe(classArea, {
+    attributes: true,
+    attributeFilter: ['class']
+  });
+
+  sb.auth.onAuthStateChange(event => {
+    if (event === 'SIGNED_OUT') stopChat();
+  });
+
+  if (!classArea.classList.contains('hidden')) startChat();
+})();</script>
 </body>
 </html>

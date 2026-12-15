@@ -79,5 +79,128 @@ if(sb){sb.auth.getSession().then(({data})=>{if(data.session)enterApp(data.sessio
 const c=$('board'),ctx=c.getContext('2d');let drawing=false;
 function resizeBoard(){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;const old=document.createElement('canvas');old.width=c.width;old.height=c.height;old.getContext('2d').drawImage(c,0,0);c.width=Math.max(1,Math.round(r.width*d));c.height=Math.round((r.height||390)*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#1f5f99';if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,r.height||390)}
 resizeBoard();window.addEventListener('resize',resizeBoard);if('ResizeObserver' in window)new ResizeObserver(()=>{if(c.getBoundingClientRect().width>0)resizeBoard()}).observe(c);function pos(e){const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}c.addEventListener('pointerdown',e=>{drawing=true;c.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(...p)});c.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(...p);ctx.stroke()});['pointerup','pointercancel','pointerleave'].forEach(n=>c.addEventListener(n,()=>drawing=false));$('addTextBtn').onclick=()=>{const t=$('note').value.trim();if(!t)return;ctx.font='18px Tahoma';ctx.fillStyle='#172033';ctx.fillText(t,16,30+Math.random()*260);$('note').value=''};$('clearBoardBtn').onclick=()=>ctx.clearRect(0,0,c.width,c.height);$('files').onchange=e=>{$('filelist').replaceChildren();[...e.target.files].forEach(f=>{const d=document.createElement('div');d.textContent='• '+f.name+' ('+Math.round(f.size/1024)+' KB)';$('filelist').appendChild(d)})};
+// ===== فهرست زنده اعضای حاضر در کلاس =====
+(function () {
+  let presenceChannel = null;
+  let activeClassId = null;
+
+  const classArea = document.getElementById('classArea');
+  if (!classArea) return;
+
+  const panel = document.createElement('div');
+  panel.id = 'livePresencePanel';
+  panel.style.cssText =
+    'background:#f7f9ff;border:1px solid #dce4f5;border-radius:12px;padding:14px;margin:15px 0;';
+
+  panel.innerHTML =
+    '<h3 style="margin:0 0 10px">اعضای حاضر در کلاس <span id="livePresenceCount" style="background:#e1edff;padding:3px 9px;border-radius:20px">0</span></h3><div id="livePresenceList" style="font-size:14px;color:#34405a">در حال اتصال...</div>';
+
+  const description = document.getElementById('classDescription');
+  if (description) {
+    description.insertAdjacentElement('afterend', panel);
+  } else {
+    classArea.prepend(panel);
+  }
+
+  function renderPresence() {
+    if (!presenceChannel) return;
+
+    const state = presenceChannel.presenceState();
+    const people = [];
+    const seen = new Set();
+
+    Object.values(state).forEach(entries => {
+      entries.forEach(person => {
+        if (person.user_id && !seen.has(person.user_id)) {
+          seen.add(person.user_id);
+          people.push(person);
+        }
+      });
+    });
+
+    document.getElementById('livePresenceCount').textContent = people.length;
+
+    const list = document.getElementById('livePresenceList');
+    list.replaceChildren();
+
+    if (!people.length) {
+      list.textContent = 'هنوز کسی در کلاس حاضر نیست.';
+      return;
+    }
+
+    people.forEach(person => {
+      const item = document.createElement('div');
+      item.style.cssText = 'padding:7px 0;border-bottom:1px solid #e5eaf3';
+      item.textContent = '🟢 ' + (person.full_name || 'کاربر');
+      list.appendChild(item);
+    });
+  }
+
+  async function stopPresence() {
+    if (presenceChannel) {
+      const oldChannel = presenceChannel;
+      presenceChannel = null;
+      activeClassId = null;
+      await oldChannel.untrack();
+      await sb.removeChannel(oldChannel);
+    }
+  }
+
+  async function startPresence() {
+    if (!currentUser || !currentClass || !currentClass.id) return;
+
+    if (activeClassId === currentClass.id && presenceChannel) return;
+
+    await stopPresence();
+
+    activeClassId = currentClass.id;
+
+    const channel = sb.channel('friendsjob-class-' + currentClass.id, {
+      config: {
+        presence: { key: currentUser.id }
+      }
+    });
+
+    presenceChannel = channel;
+
+    channel.on('presence', { event: 'sync' }, renderPresence);
+    channel.on('presence', { event: 'join' }, renderPresence);
+    channel.on('presence', { event: 'leave' }, renderPresence);
+
+    channel.subscribe(async status => {
+      if (status === 'SUBSCRIBED') {
+        await channel.track({
+          user_id: currentUser.id,
+          full_name: currentProfile?.full_name || 'کاربر'
+        });
+        renderPresence();
+      } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+        document.getElementById('livePresenceList').textContent =
+          'اتصال به فهرست اعضا برقرار نشد.';
+      }
+    });
+  }
+
+  function checkClass() {
+    if (classArea.classList.contains('hidden')) {
+      stopPresence();
+    } else {
+      startPresence();
+    }
+  }
+
+  const observer = new MutationObserver(checkClass);
+  observer.observe(classArea, {
+    attributes: true,
+    attributeFilter: ['class']
+  });
+
+  sb.auth.onAuthStateChange(event => {
+    if (event === 'SIGNED_OUT') stopPresence();
+  });
+
+  checkClass();
+})();
 </script>
-</body></html>
+</body>
+</html>

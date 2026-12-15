@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FriendsJob | سامانه آنلاین رفع اشکال</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f6fb;color:#172033}
+header{background:linear-gradient(130deg,#142c55,#245e91);color:#fff;text-align:center;padding:30px 16px}
+header h1{margin:8px 0;font-size:clamp(25px,5vw,38px)}header p{margin:7px 0;color:#dcecff}
+main{max-width:950px;margin:22px auto;padding:0 13px}.card{background:#fff;border:1px solid #e3e9f2;border-radius:16px;padding:19px;margin:14px 0;box-shadow:0 7px 22px #1720330b}
+h2{font-size:19px;color:#1b416e;margin:0 0 13px}.muted{color:#64748b;font-size:13px;line-height:1.9}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;margin:6px 0}
+button{font:inherit;border:0;border-radius:10px;padding:11px 17px;background:#1f5f99;color:white;margin:5px 0;cursor:pointer}
+button.secondary{background:#e8eff8;color:#19446e}.tabs,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.panel{display:none}.panel.active{display:block}.notice{background:#eef5fc;color:#19446e;padding:11px;border-radius:10px;font-size:13px;line-height:1.9;margin:10px 0}
+.status{display:none;padding:10px;border-radius:9px;margin:9px 0;font-size:13px;line-height:1.8}.status.show{display:block}.error{background:#fff0f0;color:#a12626}.ok{background:#eaf8ef;color:#176536}
+.userbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#eef5fc;padding:12px;border-radius:10px;margin:12px 0}
+.classitem{border:1px solid #dce5f0;border-radius:12px;padding:13px;margin:10px 0}.code{font-weight:bold;letter-spacing:1px;color:#14558b;font-size:18px}
+footer{text-align:center;color:#718096;padding:22px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div>خوش آمدید</div>
+<h1>سامانه آنلاین رفع اشکال</h1>
+<p>FriendsJob</p>
+<p>فضایی برای یادگیری، پرسش و پاسخ و همراهی در مسیر درس</p>
+</header>
+<main>
+<section class="card">
+<div id="userbar" class="userbar" hidden>
+<div><b id="userlabel">کاربر</b><div class="muted" id="userrole"></div></div>
+<button class="secondary" id="logoutBtn">خروج از حساب</button>
+</div>
+<div class="tabs">
+<button onclick="showPanel('account')">ثبت‌نام و ورود</button>
+<button class="secondary" onclick="showPanel('classes')">کلاس‌های من</button>
+<button class="secondary" onclick="showPanel('about')">درباره سامانه</button>
+</div>
+</section>
+
+<section id="account" class="card panel active">
+<h2>ساخت حساب دانشجویی</h2>
+<div class="notice">شماره دانشجویی، نام و نام خانوادگی و رمز عبور را وارد کنید. رمز عبور باید حداقل ۸ کاراکتر باشد.</div>
+<div class="grid">
+<div><label>شماره دانشجویی</label><input id="regStudent" inputmode="numeric" placeholder="شماره دانشجویی"></div>
+<div><label>نام و نام خانوادگی</label><input id="regName" placeholder="نام و نام خانوادگی"></div>
+<div><label>رمز عبور</label><input id="regPassword" type="password" placeholder="حداقل ۸ کاراکتر"></div>
+<div><label>تکرار رمز عبور</label><input id="regPassword2" type="password" placeholder="تکرار رمز عبور"></div>
+</div>
+<button id="signupBtn">ثبت‌نام</button><div id="signupStatus" class="status"></div>
+<hr style="border:0;border-top:1px solid #e3e9f2;margin:20px 0">
+<h2>ورود به حساب</h2>
+<div class="grid">
+<div><label>شماره دانشجویی</label><input id="loginStudent" inputmode="numeric" placeholder="شماره دانشجویی"></div>
+<div><label>رمز عبور</label><input id="loginPassword" type="password" placeholder="رمز عبور"></div>
+</div>
+<button id="loginBtn">ورود</button><div id="loginStatus" class="status"></div>
+</section>
+
+<section id="classes" class="card panel">
+<h2>کلاس‌های FriendsJob</h2>
+<div id="signedOut" class="notice">برای دیدن کلاس‌ها ابتدا وارد حساب کاربری شوید.</div>
+<div id="ownerTools" hidden>
+<h2>ساخت کلاس جدید</h2>
+<input id="newClassName" placeholder="نام کلاس را وارد کنید">
+<button id="createClassBtn">ساخت کلاس</button>
+<div id="createStatus" class="status"></div>
+</div>
+<hr style="border:0;border-top:1px solid #e3e9f2;margin:18px 0">
+<h2>عضویت در کلاس</h2>
+<input id="joinCode" placeholder="کد کلاس را وارد کنید">
+<button id="joinClassBtn">عضویت در کلاس</button>
+<div id="joinStatus" class="status"></div>
+<hr style="border:0;border-top:1px solid #e3e9f2;margin:18px 0">
+<div class="row"><h2 style="margin:0">فهرست کلاس‌های من</h2><button class="secondary" id="refreshClassesBtn">به‌روزرسانی</button></div>
+<div id="classList" class="muted">برای مشاهده کلاس‌ها وارد شوید.</div>
+</section>
+
+<section id="about" class="card panel">
+<h2>درباره FriendsJob</h2>
+<p class="muted">FriendsJob سامانه‌ای برای ساخت کلاس‌های آموزشی، عضویت با کد کلاس و همراهی در مسیر یادگیری است.</p>
+<div class="notice">در این نسخه ثبت‌نام، ورود، ساخت کلاس و عضویت در کلاس به پایگاه داده متصل هستند. امکانات تماس زنده، تخته مشترک و بارگذاری فایل هنوز راه‌اندازی نشده‌اند.</div>
+</section>
+</main>
+<footer>FriendsJob · سامانه آنلاین رفع اشکال</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://etuqrgqeeysdrhfswkri.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_3Y4-CtpzqH9ziYXbdLPhZA_7HUJbgXy';
+const client=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null,currentProfile=null;
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='classes')loadClasses();}
+function norm(v){return String(v||'').trim().replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));}
+function emailFor(id){return 's'+id+'@students.friendsjob404.github.io';}
+function status(id,msg,type=''){const e=document.getElementById(id);e.textContent=msg;e.className='status show '+type;}
+function clear(id){const e=document.getElementById(id);e.textContent='';e.className='status';}
+function setLoggedOut(){currentUser=null;currentProfile=null;document.getElementById('userbar').hidden=true;document.getElementById('ownerTools').hidden=true;document.getElementById('signedOut').hidden=false;document.getElementById('classList').textContent='برای مشاهده کلاس‌ها وارد شوید.';}
+async function loadProfile(user){
+ const {data,error}=await client.from('profiles').select('student_id,full_name,role').eq('id',user.id).single();
+ if(error)throw error;currentUser=user;currentProfile=data;
+ document.getElementById('userbar').hidden=false;
+ document.getElementById('userlabel').textContent=data.full_name||'کاربر';
+ document.getElementById('userrole').textContent='شماره دانشجویی: '+(data.student_id||'—')+' · نقش: '+data.role;
+ document.getElementById('ownerTools').hidden=data.role!=='owner';
+ document.getElementById('signedOut').hidden=true;
+ await loadClasses();
+}
+async function loadClasses(){
+ const list=document.getElementById('classList');
+ if(!currentUser){list.textContent='برای مشاهده کلاس‌ها وارد شوید.';return;}
+ list.textContent='در حال دریافت کلاس‌ها...';
+ try{
+  const {data,error}=await client.from('classes').select('id,name,class_code,owner_id,capacity,created_at').order('created_at',{ascending:false});
+  if(error)throw error;
+  list.replaceChildren();
+  if(!data?.length){list.textContent='هنوز عضو هیچ کلاسی نیستید و کلاسی نساخته‌اید.';return;}
+  data.forEach(c=>{
+   const box=document.createElement('div');box.className='classitem';
+   const name=document.createElement('b');name.textContent=c.name;
+   const info=document.createElement('div');info.className='muted';info.textContent='ظرفیت: '+c.capacity+' نفر';
+   box.append(name,info);
+   if(c.owner_id===currentUser.id){
+    const code=document.createElement('div');code.className='code';code.textContent='کد عضویت: '+c.class_code;
+    const hint=document.createElement('div');hint.className='muted';hint.textContent='این کد را برای اعضای کلاس بفرستید.';
+    box.append(code,hint);
+   }
+   list.append(box);
+  });
+ }catch(e){list.textContent='دریافت کلاس‌ها ناموفق بود: '+e.message;}
+}
+document.getElementById('signupBtn').onclick=async()=>{
+ clear('signupStatus');
+ if(!client){status('signupStatus','سرویس ورود بارگذاری نشد. اینترنت را بررسی کنید.','error');return;}
+ const id=norm(document.getElementById('regStudent').value),name=document.getElementById('regName').value.trim(),pw=document.getElementById('regPassword').value,pw2=document.getElementById('regPassword2').value;
+ if(!/^[0-9A-Za-z_-]{3,30}$/.test(id)){status('signupStatus','شماره دانشجویی معتبر وارد کنید.','error');return;}
+ if(name.length<3){status('signupStatus','نام و نام خانوادگی را کامل وارد کنید.','error');return;}
+ if(pw.length<8){status('signupStatus','رمز عبور باید حداقل ۸ کاراکتر باشد.','error');return;}
+ if(pw!==pw2){status('signupStatus','تکرار رمز عبور یکسان نیست.','error');return;}
+ const b=document.getElementById('signupBtn');b.disabled=true;
+ try{
+  const {data,error}=await client.auth.signUp({email:emailFor(id),password:pw,options:{data:{student_id:id,full_name:name}}});
+  if(error)throw error;
+  if(data.session){await loadProfile(data.user);status('signupStatus','ثبت‌نام موفق بود و وارد حساب شدید.','ok');}
+  else status('signupStatus','حساب ایجاد شد؛ اگر ورود خودکار انجام نشد، از بخش ورود استفاده کنید.','ok');
+ }catch(e){status('signupStatus','ثبت‌نام انجام نشد: '+e.message,'error');}
+ finally{b.disabled=false;}
+};
+document.getElementById('loginBtn').onclick=async()=>{
+ clear('loginStatus');if(!client){status('loginStatus','سرویس ورود بارگذاری نشد.','error');return;}
+ const id=norm(document.getElementById('loginStudent').value),pw=document.getElementById('loginPassword').value;
+ if(!/^[0-9A-Za-z_-]{3,30}$/.test(id)||!pw){status('loginStatus','شماره دانشجویی و رمز عبور را بررسی کنید.','error');return;}
+ const b=document.getElementById('loginBtn');b.disabled=true;
+ try{const {data,error}=await client.auth.signInWithPassword({email:emailFor(id),password:pw});if(error)throw error;await loadProfile(data.user);status('loginStatus','با موفقیت وارد FriendsJob شدید.','ok');}
+ catch(e){status('loginStatus','ورود انجام نشد: شماره دانشجویی و رمز عبور را بررسی کنید.','error');}
+ finally{b.disabled=false;}
+};
+document.getElementById('createClassBtn').onclick=async()=>{
+ clear('createStatus');if(!currentUser){status('createStatus','ابتدا وارد حساب شوید.','error');return;}
+ const name=document.getElementById('newClassName').value.trim();if(!name){status('createStatus','نام کلاس را وارد کنید.','error');return;}
+ const b=document.getElementById('createClassBtn');b.disabled=true;
+ try{const {data,error}=await client.rpc('create_class',{p_name:name});if(error)throw error;const result=Array.isArray(data)?data[0]:data;status('createStatus','کلاس ساخته شد. کد کلاس: '+(result?.class_code||'در فهرست کلاس‌ها قابل مشاهده است.'),'ok');document.getElementById('newClassName').value='';await loadClasses();}
+ catch(e){status('createStatus','ساخت کلاس انجام نشد: '+e.message,'error');}
+ finally{b.disabled=false;}
+};
+document.getElementById('joinClassBtn').onclick=async()=>{
+ clear('joinStatus');if(!currentUser){status('joinStatus','ابتدا وارد حساب شوید.','error');return;}
+ const code=document.getElementById('joinCode').value.trim();if(!code){status('joinStatus','کد کلاس را وارد کنید.','error');return;}
+ const b=document.getElementById('joinClassBtn');b.disabled=true;
+ try{const {data,error}=await client.rpc('join_class',{p_code:code});if(error)throw error;status('joinStatus',String(data||'عضویت انجام شد.'),'ok');document.getElementById('joinCode').value='';await loadClasses();}
+ catch(e){status('joinStatus','عضویت انجام نشد: '+e.message,'error');}
+ finally{b.disabled=false;}
+};
+document.getElementById('refreshClassesBtn').onclick=loadClasses;
+document.getElementById('logoutBtn').onclick=async()=>{if(!client)return;const {error}=await client.auth.signOut();if(error){alert('خروج انجام نشد: '+error.message);return;}setLoggedOut();status('loginStatus','از حساب خارج شدید.','ok');};
+if(client){
+ client.auth.onAuthStateChange((_event,session)=>{if(!session)setLoggedOut();else setTimeout(()=>loadProfile(session.user).catch(()=>setLoggedOut()),0);});
+ client.auth.getSession().then(({data})=>{if(data.session)loadProfile(data.session.user).catch(()=>setLoggedOut());else setLoggedOut();});
+}else{setLoggedOut();}
+</script>
+</body>
+</html>

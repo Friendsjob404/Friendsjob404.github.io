@@ -1,0 +1,30 @@
+
+name: Deploy LiveKit Function
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'supabase/functions/livekit-token/**'
+      - '.github/workflows/deploy-livekit.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Deploy function
+        run: supabase functions deploy livekit-token --project-ref "$PROJECT_ID"
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}

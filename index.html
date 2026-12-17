@@ -7,237 +7,268 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#eef2f7;color:#172033}
-header{background:linear-gradient(130deg,#142c55,#245e91);color:#fff;padding:22px 16px;text-align:center}
-header h1{font-size:clamp(23px,5vw,34px);margin:7px 0}
+header{background:linear-gradient(130deg,#142c55,#245e91);color:white;padding:24px 15px;text-align:center}
+header h1{margin:8px 0;font-size:clamp(23px,5vw,34px)}
 header p{margin:6px 0;color:#dcecff}
 main{max-width:1180px;margin:22px auto;padding:0 14px}
-.card{background:#fff;border:1px solid #e3e9f2;border-radius:17px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #1720330b}
-h2{font-size:20px;margin:0 0 14px;color:#1b416e}
-h3{font-size:16px}
-.muted{color:#64748b;font-size:13px;line-height:1.9}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-input{font:inherit;padding:12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;margin:6px 0;background:#fff}
-button{font:inherit;border:0;border-radius:10px;padding:11px 16px;background:#1f5f99;color:white;cursor:pointer;margin:4px 0}
+.card{background:white;border:1px solid #e3e9f2;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #1720330b}
+h2{font-size:20px;color:#1b416e;margin:0 0 14px}
+h3{font-size:16px;color:#1b416e}
+input,button{font:inherit}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;margin:6px 0}
+button{border:0;border-radius:10px;padding:11px 16px;background:#1f5f99;color:white;cursor:pointer;margin:4px 0}
 button.secondary{background:#e8eff8;color:#19446e}
-button:disabled{opacity:.55;cursor:not-allowed}
-.status{padding:11px;border-radius:10px;margin-top:10px;line-height:1.8;font-size:14px;display:none}
+button.danger{background:#b93636}
+button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.hidden{display:none!important}
+.muted{color:#64748b;font-size:13px;line-height:1.9}
+.notice{padding:12px;border-radius:10px;background:#eef5fc;color:#19446e;line-height:1.9;font-size:13px;margin:10px 0}
+.status{display:none;padding:11px;border-radius:10px;margin-top:10px;line-height:1.8;font-size:13px}
 .status.show{display:block}
 .status.error{background:#fff0f0;color:#a12626}
 .status.ok{background:#eaf8ef;color:#176536}
-.userbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef5fc;padding:12px;border-radius:12px;margin:12px 0}
-.hidden{display:none!important}
-.notice{padding:12px;border-radius:10px;background:#eef5fc;color:#19446e;line-height:1.9;font-size:13px;margin:10px 0}
-footer{text-align:center;color:#718096;padding:24px;font-size:13px}
-.class-shell{background:#e9eef5;border:1px solid #dce4ee;border-radius:18px;overflow:hidden;margin-top:16px}
-.class-top{background:#142c55;color:#fff;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.class-top strong{font-size:16px}
-.class-code{font-size:12px;color:#dcecff;background:#ffffff18;padding:8px 11px;border-radius:9px}
-.class-layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:12px;padding:12px}
+.userbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef5fc;padding:12px;border-radius:12px;margin-bottom:14px}
+.class-shell{background:#e9eef5;border:1px solid #dce4ee;border-radius:16px;overflow:hidden}
+.class-top,.class-bottom{background:#142c55;color:white;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.class-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;padding:12px}
 .class-main{min-width:0}
-.board-panel,.side-panel{background:#fff;border:1px solid #dfe6ef;border-radius:14px;padding:13px}
-.board-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.board-head h3{margin:0;color:#1b416e}
-.board-tools{display:flex;gap:5px;flex-wrap:wrap}
-.board-tools button{font-size:12px;padding:8px 10px}
-.board-wrap{background:#fff;border:1px solid #d4dce7;border-radius:11px;padding:8px}
-canvas{display:block;width:100%;height:390px;border-radius:8px;background:#fff;touch-action:none}
-.board-note{display:flex;gap:7px;margin-top:9px}
-.board-note input{margin:0;min-width:0}
-.board-note button{white-space:nowrap}
-.side-panel h3{margin:2px 0 12px;color:#1b416e}
-.side-block{border-bottom:1px solid #edf1f6;padding:10px 0}
+.board-panel,.side-panel,.file-area,.live-stage{background:white;border:1px solid #dfe6ef;border-radius:13px;padding:13px;margin-bottom:12px}
+.board-head,.live-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.board-head h3,.live-head h3{margin:3px 0 10px}
+.board-tools,.live-controls{display:flex;gap:5px;flex-wrap:wrap}
+.board-tools button,.live-controls button{font-size:12px;padding:8px 10px}
+.board-wrap{border:1px solid #d4dce7;border-radius:10px;background:white;padding:5px}
+canvas{display:block;width:100%;height:350px;touch-action:none;background:white;border-radius:8px}
+.board-note,.chat-compose{display:flex;gap:7px;margin-top:8px}
+.board-note input,.chat-compose input{min-width:0;margin:0}
+.board-note button,.chat-compose button{white-space:nowrap}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.video-tile{min-height:150px;background:#172033;border-radius:12px;overflow:hidden;position:relative}
+.video-tile video{width:100%;height:100%;min-height:150px;object-fit:contain}
+.video-placeholder{color:white;text-align:center;padding:35px 10px;font-size:13px}
+#liveStatus{font-size:13px;color:#64748b;margin-top:9px}
+.side-panel h3{margin:4px 0 10px}
+.side-block{padding:10px 0;border-bottom:1px solid #edf1f6}
 .side-block:last-child{border:0}
-.member-empty,.chat-empty{font-size:12px;color:#8190a3;background:#f5f8fc;padding:12px;border-radius:9px;line-height:1.8}
-.chat-placeholder{height:115px;display:flex;align-items:center;justify-content:center;text-align:center}
-.file-area{margin-top:12px;background:#fff;border:1px solid #dfe6ef;border-radius:14px;padding:13px}
-.file-area h3{margin:0 0 8px;color:#1b416e}
-.file-area input{margin:4px 0}
-.class-bottom{background:#142c55;color:#fff;display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;padding:12px}
-.tool-pill{border:1px solid #ffffff35;background:#ffffff12;color:#e7f0ff;border-radius:10px;padding:9px 13px;font-size:12px}
-.tool-pill.ready{background:#e8eff8;color:#19446e;border:0}
-.coming-note{font-size:11px;color:#b9c9dd;text-align:center;width:100%}
-.live-member{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #edf1f6;font-size:13px}
-.live-dot{width:9px;height:9px;border-radius:50%;background:#20a464;display:inline-block;flex-shrink:0}
-.chat-messages{height:230px;overflow-y:auto;background:#f5f8fc;border-radius:9px;padding:10px;font-size:13px}
-.chat-message{padding:7px;margin-bottom:6px;background:white;border-radius:8px;overflow-wrap:anywhere}
+.chat-messages{height:220px;overflow-y:auto;background:#f5f8fc;border-radius:9px;padding:9px;font-size:13px}
+.chat-message{padding:8px;margin-bottom:6px;background:white;border-radius:8px;overflow-wrap:anywhere}
 .chat-message small{display:block;color:#94a3b8;margin-top:4px}
-.chat-compose{display:flex;gap:6px;margin-top:8px}
-.chat-compose input{margin:0;min-width:0}
-.chat-compose button{margin:0;white-space:nowrap}
+.member-item{padding:7px;border-bottom:1px solid #edf1f6;font-size:13px}
+.file-area h3{margin-top:2px}
+.file-item{padding:7px;border-bottom:1px solid #edf1f6;font-size:13px}
+.file-item a{color:#1f5f99}
+footer{text-align:center;color:#718096;padding:24px;font-size:13px}
 @media(max-width:760px){
 .class-layout{grid-template-columns:1fr}
-.side-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.side-block{border:0}
-.board-wrap canvas{height:310px}
-.class-top{align-items:flex-start}
+canvas{height:290px}
 }
 @media(max-width:420px){
-.side-panel{grid-template-columns:1fr}
-.board-note{flex-wrap:wrap}
-.board-note button{width:100%}
-.board-tools button{flex:1}
+.board-note,.chat-compose{flex-wrap:wrap}
+.board-note button,.chat-compose button{width:100%}
 }
 </style>
 </head>
 <body>
+
 <header>
 <div>خوش آمدید</div>
 <h1>سامانه آنلاین رفع اشکال</h1>
 <p>FriendsJob</p>
 <p>فضایی برای یادگیری، پرسش و پاسخ و همراهی در مسیر درس</p>
 </header>
+
 <main>
 <section class="card">
-  <div id="userbar" class="userbar hidden">
-    <div><b id="userlabel">کاربر</b><div class="muted" id="userrole"></div></div>
-    <button class="secondary" id="logoutBtn">خروج از حساب</button>
-  </div>
 
-  <div id="accountArea">
-    <h2>ورود به FriendsJob</h2>
-    <div class="notice">اگر حساب ندارید، ابتدا ثبت‌نام کنید. برای ورود از شماره دانشجویی و رمز عبور خود استفاده کنید.</div>
-    <h3>ورود</h3>
-    <div class="grid">
-      <input id="loginStudent" placeholder="شماره دانشجویی" autocomplete="username">
-      <input id="loginPassword" type="password" placeholder="رمز عبور" autocomplete="current-password">
-    </div>
-    <button id="loginBtn">ورود به سامانه</button>
-    <div id="loginStatus" class="status"></div>
-    <hr style="border:0;border-top:1px solid #e3e9f2;margin:20px 0">
-    <h3>ثبت‌نام</h3>
-    <div class="grid">
-      <input id="regStudent" placeholder="شماره دانشجویی">
-      <input id="regName" placeholder="نام و نام خانوادگی">
-      <input id="regPassword" type="password" placeholder="رمز عبور (حداقل ۸ کاراکتر)">
-      <input id="regPassword2" type="password" placeholder="تکرار رمز عبور">
-    </div>
-    <button id="signupBtn">ثبت‌نام</button>
-    <div id="signupStatus" class="status"></div>
-  </div>
+<div id="userbar" class="userbar hidden">
+<div>
+<strong id="userlabel">کاربر</strong>
+<div class="muted" id="userrole"></div>
+</div>
+<button class="secondary" id="logoutBtn">خروج از حساب</button>
+</div>
 
-  <div id="waitArea" class="hidden">
-    <h2>در انتظار مدیر</h2>
-    <p class="muted">هنوز مدیر وارد کلاس نشده است. به محض ورود مدیر، امکان ورود به کلاس فعال می‌شود.</p>
-    <div id="waitStatus" class="status show">در حال بررسی وضعیت مدیر...</div>
-    <div id="joinArea" class="hidden">
-      <h3>ورود به کلاس</h3>
-      <input id="classCode" placeholder="کد کلاس را وارد کنید">
-      <button id="joinBtn">ورود به کلاس</button>
-      <div id="joinStatus" class="status"></div>
-    </div>
-  </div>
+<div id="accountArea">
+<h2>ورود به FriendsJob</h2>
+<div class="notice">برای ورود از شماره دانشجویی و رمز عبور خود استفاده کنید. اگر حساب ندارید، ابتدا ثبت‌نام کنید.</div>
 
-  <div id="ownerArea" class="hidden">
-    <h2>مدیریت کلاس</h2>
-    <p class="muted">مدیر وارد سامانه شده است. تا زمانی که در حساب خود بمانید، کلاس برای اعضا باز خواهد بود.</p>
-    <div id="ownerClassInfo" class="notice hidden"></div>
-    <div id="createArea">
-      <input id="className" placeholder="نام کلاس">
-      <button id="createClassBtn">ساخت کلاس</button>
-      <div id="createStatus" class="status"></div>
-    </div>
-  </div>
+<h3>ورود</h3>
+<div class="grid">
+<input id="loginStudent" placeholder="شماره دانشجویی" autocomplete="username">
+<input id="loginPassword" type="password" placeholder="رمز عبور" autocomplete="current-password">
+</div>
+<button id="loginBtn">ورود به سامانه</button>
+<div id="loginStatus" class="status"></div>
+
+<hr style="border:0;border-top:1px solid #e3e9f2;margin:20px 0">
+
+<h3>ثبت‌نام</h3>
+<div class="grid">
+<input id="regStudent" placeholder="شماره دانشجویی">
+<input id="regName" placeholder="نام و نام خانوادگی">
+<input id="regPassword" type="password" placeholder="رمز عبور، حداقل ۸ کاراکتر">
+<input id="regPassword2" type="password" placeholder="تکرار رمز عبور">
+</div>
+<button id="signupBtn">ثبت‌نام</button>
+<div id="signupStatus" class="status"></div>
+</div>
+
+<div id="waitArea" class="hidden">
+<h2>در انتظار مدیر</h2>
+<p class="muted">تا زمانی که مدیر وارد کلاس نشده باشد، امکان ورود به کلاس وجود ندارد.</p>
+<div id="waitStatus" class="status show">در انتظار مدیر...</div>
+<div id="joinArea" class="hidden">
+<h3>ورود به کلاس</h3>
+<input id="classCode" placeholder="کد کلاس">
+<button id="joinBtn">ورود به کلاس</button>
+<div id="joinStatus" class="status"></div>
+</div>
+</div>
+
+<div id="ownerArea" class="hidden">
+<h2>مدیریت FriendsJob</h2>
+<p class="muted">مدیر سامانه وارد شده است.</p>
+<div id="ownerClassInfo" class="notice hidden"></div>
+<div id="createArea">
+<input id="className" placeholder="نام کلاس">
+<button id="createClassBtn">ساخت کلاس</button>
+<div id="createStatus" class="status"></div>
+</div>
+</div>
+
 </section>
 
 <section id="classArea" class="card hidden">
-  <div class="class-shell">
-    <div class="class-top">
-      <strong id="classTitle">کلاس FriendsJob</strong>
-      <span class="class-code" id="classDescription">کلاس آنلاین FriendsJob</span>
-    </div>
-    <div class="class-layout">
-      <div class="class-main">
-        <div class="board-panel">
-          <div class="board-head">
-            <h3>تخته کلاس</h3>
-            <div class="board-tools">
-              <button class="secondary" id="clearBoardBtn">پاک کردن تخته</button>
-            </div>
-          </div>
-          <div class="board-wrap"><canvas id="board"></canvas></div>
-          <div class="board-note">
-            <input id="note" placeholder="متن خود را بنویسید...">
-            <button id="addTextBtn">افزودن متن</button>
-          </div>
-          <p class="muted">در این نسخه نوشتن روی تخته فقط روی همین دستگاه نمایش داده می‌شود.</p>
-        </div>
-        <div class="file-area">
-          <h3>فایل‌ها و جزوه‌های کلاس</h3>
-          <input id="files" type="file" multiple accept="video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,image/*">
-          <div id="filelist" class="muted"></div>
-          <p class="muted">فعلاً انتخاب فایل محلی است و فایل‌ها برای سایر اعضا بارگذاری نمی‌شوند.</p>
-        </div>
-      </div>
+<div class="class-shell">
+<div class="class-top">
+<strong id="classTitle">کلاس FriendsJob</strong>
+<span id="classDescription">کلاس آنلاین</span>
+</div>
 
-      <aside class="side-panel">
-        <div class="side-block">
-          <h3>اعضای حاضر در کلاس</h3>
-          <div id="fjLiveMembers" class="member-empty">در انتظار اتصال...</div>
-          <div id="fjLiveCount" class="muted"></div>
-        </div>
-        <div class="side-block">
-          <h3>گفت‌وگوی زنده کلاس</h3>
-          <div id="fjChatMessages" class="chat-messages"></div>
-          <div class="chat-compose">
-            <input id="fjChatInput" placeholder="پیام خود را بنویسید...">
-            <button id="fjChatSend">ارسال</button>
-          </div>
-          <div id="fjChatStatus" class="muted">در انتظار اتصال...</div>
-        </div>
-      </aside>
-    </div>
-    <div class="class-bottom">
-      <span class="tool-pill">🎙 میکروفون · به‌زودی</span>
-      <span class="tool-pill">📷 دوربین · به‌زودی</span>
-      <span class="tool-pill">🖥 اشتراک صفحه · به‌زودی</span>
-      <span class="tool-pill ready">کلاس آنلاین FriendsJob</span>
-      <div class="coming-note">ارتباط زنده صوتی و تصویری هنوز به سرویس تماس متصل نشده است.</div>
-    </div>
-  </div>
+<div class="class-layout">
+<div class="class-main">
+
+<div class="live-stage">
+<div class="live-head">
+<h3>کلاس آنلاین</h3>
+<div class="live-controls">
+<button id="joinCallBtn">ورود به تماس</button>
+<button id="micBtn" class="secondary" disabled>میکروفون</button>
+<button id="cameraBtn" class="secondary" disabled>دوربین</button>
+<button id="leaveCallBtn" class="danger" disabled>خروج از تماس</button>
+</div>
+</div>
+<div id="videoGrid" class="video-grid">
+<div class="video-tile" id="localVideoTile">
+<div class="video-placeholder">برای ورود به تماس، دکمه ورود را بزنید.</div>
+</div>
+</div>
+<div id="liveStatus">برای استفاده از تماس، وارد کلاس آنلاین شوید.</div>
+</div>
+
+<div class="board-panel">
+<div class="board-head">
+<h3>تخته کلاس</h3>
+<div class="board-tools">
+<button id="penBtn">قلم</button>
+<button id="eraserBtn" class="secondary">پاک‌کن</button>
+<button id="clearBoardBtn" class="danger">پاک‌کردن تخته</button>
+</div>
+</div>
+<div class="board-wrap">
+<canvas id="board"></canvas>
+</div>
+<div class="board-note">
+<input id="boardTextInput" placeholder="متن موردنظر برای تخته">
+<button id="sendBoardTextBtn">ثبت متن</button>
+</div>
+</div>
+
+<div class="file-area">
+<h3>فایل‌های کلاس</h3>
+<p class="muted">فایل انتخاب‌شده در همین دستگاه قابل مشاهده است.</p>
+<input id="fileInput" type="file" multiple>
+<div id="fileList" class="muted">هنوز فایلی انتخاب نشده است.</div>
+</div>
+
+</div>
+
+<aside class="side-panel">
+<div class="side-block">
+<h3>اعضای کلاس</h3>
+<div id="memberList" class="muted">در حال دریافت اعضا...</div>
+</div>
+<div class="side-block">
+<h3>گفت‌وگوی کلاس</h3>
+<div id="chatMessages" class="chat-messages"></div>
+<div class="chat-compose">
+<input id="chatInput" placeholder="پیام شما...">
+<button id="sendChatBtn">ارسال</button>
+</div>
+<div id="chatStatus" class="muted">در انتظار اتصال...</div>
+</div>
+</aside>
+</div>
+
+<div class="class-bottom">
+<span>FriendsJob · کلاس آنلاین</span>
+<button id="exitClassBtn" class="danger">خروج از کلاس</button>
+</div>
+</div>
 </section>
 
 <section class="card">
-  <h2>درباره FriendsJob</h2>
-  <p class="muted">سامانه آنلاین رفع اشکال برای ساخت کلاس و همراهی در مسیر یادگیری.</p>
+<h2>درباره FriendsJob</h2>
+<p class="muted">سامانه آنلاین رفع اشکال برای ساخت کلاس و همراهی در مسیر یادگیری.</p>
 </section>
 </main>
-<footer>FriendsJob · سامانه آنلاین رفع اشکال</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<footer>FriendsJob — سامانه آنلاین رفع اشکال</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL='https://etuqrgqeeysdrhfswkri.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_3Y4-CtpzqH9ziYXbdLPhZA_7HUJbgXy';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
-let currentUser=null;
-let currentProfile=null;
-let currentClass=null;
-let ownerTimer=null;
-let memberTimer=null;
-let checking=false;
+const SUPABASE_URL = 'https://etuqrgqeeysdrhfswkri.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_3Y4-CtpzqH9ziYXbdLPhZA_7HUJbgXy';
 
-const $=id=>document.getElementById(id);
+const sb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
-function normalizeId(v){
-  return String(v||'').trim()
-    .replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
-    .replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+let currentUser = null;
+let currentProfile = null;
+let currentClass = null;
+let ownerTimer = null;
+let memberTimer = null;
+let checking = false;
+
+const $ = id => document.getElementById(id);
+
+function normalizeId(value) {
+  return String(value || '').trim()
+    .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+    .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 }
 
-function emailFor(id){
-  return 's'+id+'@students.friendsjob404.github.io';
+function emailFor(id) {
+  return 's' + id + '@students.friendsjob404.github.io';
 }
 
-function status(id,msg,type=''){
-  const e=$(id);
-  e.textContent=msg;
-  e.className='status show '+type;
+function status(id, message, type = '') {
+  const element = $(id);
+  if (!element) return;
+  element.textContent = message;
+  element.className = 'status show ' + type;
 }
 
-function clearStatus(id){
-  $(id).textContent='';
-  $(id).className='status';
+function clearStatus(id) {
+  const element = $(id);
+  if (!element) return;
+  element.textContent = '';
+  element.className = 'status';
 }
 
-function showAccount(){
+function showAccount() {
   $('accountArea').classList.remove('hidden');
   $('waitArea').classList.add('hidden');
   $('ownerArea').classList.add('hidden');
@@ -245,17 +276,18 @@ function showAccount(){
   $('userbar').classList.add('hidden');
 }
 
-function showWait(){
+function showWait() {
   $('accountArea').classList.add('hidden');
   $('waitArea').classList.remove('hidden');
   $('ownerArea').classList.add('hidden');
   $('classArea').classList.add('hidden');
   $('userbar').classList.remove('hidden');
   $('joinArea').classList.add('hidden');
-  status('waitStatus','مدیر هنوز آنلاین نیست؛ منتظر بمانید.');
+
+  status('waitStatus', 'در انتظار مدیر...');
 }
 
-function showMemberClass(){
+function showMemberClass() {
   $('accountArea').classList.add('hidden');
   $('waitArea').classList.add('hidden');
   $('ownerArea').classList.add('hidden');
@@ -263,736 +295,880 @@ function showMemberClass(){
   $('userbar').classList.remove('hidden');
 }
 
-async function loadProfile(user){
-  const {data,error}=await sb.from('profiles')
+async function loadProfile(user) {
+  const { data, error } = await sb
+    .from('profiles')
     .select('student_id,full_name,role')
-    .eq('id',user.id)
+    .eq('id', user.id)
     .single();
 
-  if(error)throw error;
+  if (error) throw error;
 
-  currentProfile=data;
-  currentUser=user;
+  currentProfile = data;
+  currentUser = user;
 
-  $('userlabel').textContent=data.full_name||'کاربر';
-  $('userrole').textContent=
-    'شماره دانشجویی: '+(data.student_id||'—')+' · نقش: '+data.role;
+  $('userlabel').textContent = data.full_name || 'کاربر';
+  $('userrole').textContent =
+    'شماره دانشجویی: ' + (data.student_id || '—') +
+    ' · نقش: ' + data.role;
 
   $('userbar').classList.remove('hidden');
 }
 
-async function heartbeat(){
-  const {error}=await sb.rpc('manager_heartbeat');
-  if(error)throw error;
+async function heartbeat() {
+  const { error } = await sb.rpc('manager_heartbeat');
+  if (error) throw error;
 }
 
-async function leaveManager(){
-  if(ownerTimer){
+async function leaveManager() {
+  if (ownerTimer) {
     clearInterval(ownerTimer);
-    ownerTimer=null;
+    ownerTimer = null;
   }
-  try{
+
+  try {
     await sb.rpc('manager_leave');
-  }catch(e){}
+  } catch (error) {
+    console.warn(error);
+  }
 }
 
-async function managerOnline(){
-  const {data,error}=await sb.rpc('is_manager_online');
-  if(error)throw error;
-  return data===true;
+async function managerOnline() {
+  const { data, error } = await sb.rpc('is_manager_online');
+  if (error) throw error;
+  return data === true;
 }
 
-async function openOwner(){
+async function openOwner() {
   await heartbeat();
 
-  if(ownerTimer)clearInterval(ownerTimer);
+  if (ownerTimer) clearInterval(ownerTimer);
 
-  ownerTimer=setInterval(
-    ()=>heartbeat().catch(e=>console.warn('heartbeat',e)),
-    15000
-  );
+  ownerTimer = setInterval(() => {
+    heartbeat().catch(error => console.warn(error));
+  }, 15000);
 
   $('accountArea').classList.add('hidden');
   $('waitArea').classList.add('hidden');
   $('ownerArea').classList.remove('hidden');
   $('classArea').classList.add('hidden');
 
-  const {data,error}=await sb.from('classes')
+  const { data, error } = await sb
+    .from('classes')
     .select('id,name,class_code')
-    .eq('owner_id',currentUser.id)
-    .order('created_at',{ascending:true})
+    .eq('owner_id', currentUser.id)
+    .order('created_at', { ascending: true })
     .limit(1);
 
-  if(error)throw error;
+  if (error) throw error;
 
-  if(data&&data.length){
-    currentClass=data[0];
+  if (data && data.length) {
+    currentClass = data[0];
 
-    $('ownerClassInfo').textContent=
-      'کلاس فعال: '+currentClass.name+
-      ' | کد عضویت: '+currentClass.class_code;
+    $('ownerClassInfo').textContent =
+      'کلاس فعال: ' + currentClass.name +
+      ' | کد عضویت: ' + currentClass.class_code;
 
     $('ownerClassInfo').classList.remove('hidden');
     $('createArea').classList.add('hidden');
 
-    $('classTitle').textContent=currentClass.name;
-    $('classDescription').textContent=
-      'کد عضویت کلاس: '+currentClass.class_code;
+    $('classTitle').textContent = currentClass.name;
+    $('classDescription').textContent =
+      'کد عضویت کلاس: ' + currentClass.class_code;
 
     $('classArea').classList.remove('hidden');
-  }else{
-    currentClass=null;
+  } else {
+    currentClass = null;
     $('ownerClassInfo').classList.add('hidden');
     $('createArea').classList.remove('hidden');
   }
+
+  $('userbar').classList.remove('hidden');
 }
 
-async function memberStatusLoop(){
-  if(memberTimer)clearInterval(memberTimer);
+async function memberStatusLoop() {
+  if (memberTimer) clearInterval(memberTimer);
 
-  const check=async()=>{
-    if(!currentUser||currentProfile?.role==='owner')return;
+  const check = async () => {
+    if (!currentUser || currentProfile?.role === 'owner') return;
 
-    try{
-      const online=await managerOnline();
+    try {
+      const online = await managerOnline();
 
-      if(!online){
-        currentClass=null;
+      if (!online) {
+        currentClass = null;
         showWait();
         return;
       }
 
-      status('waitStatus',
-        'مدیر آنلاین است. می‌توانید وارد کلاس شوید.','ok');
-
+      status('waitStatus', 'مدیر آنلاین است.', 'ok');
       $('joinArea').classList.remove('hidden');
 
-      const {data:membership,error}=await sb.from('class_members')
+      const { data: membership, error } = await sb
+        .from('class_members')
         .select('class_id')
-        .eq('student_id',currentUser.id)
+        .eq('student_id', currentProfile.student_id)
         .limit(1);
 
-      if(error)throw error;
+      if (error) throw error;
 
-      if(membership?.length){
-        const {data:cls,error:ce}=await sb.from('classes')
+      if (membership && membership.length) {
+        const { data: cls, error: classError } = await sb
+          .from('classes')
           .select('id,name,class_code')
-          .eq('id',membership[0].class_id)
+          .eq('id', membership[0].class_id)
           .single();
 
-        if(ce)throw ce;
+        if (classError) throw classError;
 
-        currentClass=cls;
-
-        $('classTitle').textContent=cls.name;
-        $('classDescription').textContent='به کلاس خوش آمدید.';
+        currentClass = cls;
+        $('classTitle').textContent = cls.name;
+        $('classDescription').textContent = 'به کلاس خوش آمدید.';
 
         showMemberClass();
       }
-    }catch(e){
-      status('waitStatus',
-        'بررسی وضعیت مدیر با خطا روبه‌رو شد: '+e.message,'error');
+    } catch (error) {
+      status(
+        'waitStatus',
+        'بررسی وضعیت کلاس با خطا روبه‌رو شد: ' + error.message,
+        'error'
+      );
     }
   };
 
   await check();
-  memberTimer=setInterval(check,5000);
+  memberTimer = setInterval(check, 5000);
 }
 
-async function enterApp(user){
-  if(checking)return;
+async function enterApp(user) {
+  if (checking) return;
 
-  checking=true;
+  checking = true;
 
-  try{
+  try {
     await loadProfile(user);
 
-    if(currentProfile.role==='owner'){
+    if (currentProfile.role === 'owner') {
       await openOwner();
-    }else{
+    } else {
       await memberStatusLoop();
     }
-  }catch(e){
+  } catch (error) {
     showAccount();
-    status('loginStatus',
-      'ورود انجام شد، اما آماده‌سازی کلاس خطا داد: '+e.message,'error');
-  }finally{
-    checking=false;
+    status(
+      'loginStatus',
+      'آماده‌سازی حساب با خطا روبه‌رو شد: ' + error.message,
+      'error'
+    );
+  } finally {
+    checking = false;
   }
 }
 
-$('loginBtn').onclick=async()=>{
+$('loginBtn').onclick = async () => {
   clearStatus('loginStatus');
 
-  const id=normalizeId($('loginStudent').value);
-  const pw=$('loginPassword').value;
+  const id = normalizeId($('loginStudent').value);
+  const password = $('loginPassword').value;
 
-  if(!/^[0-9A-Za-z_-]{3,30}$/.test(id)||!pw){
-    status('loginStatus',
-      'شماره دانشجویی و رمز عبور را کامل وارد کنید.','error');
+  if (!/^[0-9A-Za-z_-]{3,30}$/.test(id) || !password) {
+    status(
+      'loginStatus',
+      'شماره دانشجویی و رمز عبور را کامل وارد کنید.',
+      'error'
+    );
     return;
   }
 
-  $('loginBtn').disabled=true;
+  $('loginBtn').disabled = true;
 
-  try{
-    const {data,error}=await sb.auth.signInWithPassword({
-      email:emailFor(id),
-      password:pw
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: emailFor(id),
+      password
     });
 
-    if(error)throw error;
+    if (error) throw error;
 
     await enterApp(data.user);
-  }catch(e){
-    status('loginStatus','ورود انجام نشد: '+e.message,'error');
-  }finally{
-    $('loginBtn').disabled=false;
+  } catch (error) {
+    status('loginStatus', 'ورود انجام نشد: ' + error.message, 'error');
+  } finally {
+    $('loginBtn').disabled = false;
   }
 };
 
-$('signupBtn').onclick=async()=>{
+$('signupBtn').onclick = async () => {
   clearStatus('signupStatus');
 
-  const id=normalizeId($('regStudent').value);
-  const name=$('regName').value.trim();
-  const pw=$('regPassword').value;
+  const id = normalizeId($('regStudent').value);
+  const name = $('regName').value.trim();
+  const password = $('regPassword').value;
 
-  if(!/^[0-9A-Za-z_-]{3,30}$/.test(id)||
-     name.length<3||
-     pw.length<8||
-     pw!==$('regPassword2').value){
-
-    status('signupStatus',
+  if (
+    !/^[0-9A-Za-z_-]{3,30}$/.test(id) ||
+    name.length < 3 ||
+    password.length < 8 ||
+    password !== $('regPassword2').value
+  ) {
+    status(
+      'signupStatus',
       'اطلاعات را بررسی کنید؛ رمز باید حداقل ۸ کاراکتر باشد و تکرار آن یکسان باشد.',
-      'error');
+      'error'
+    );
     return;
   }
 
-  try{
-    const {data,error}=await sb.auth.signUp({
-      email:emailFor(id),
-      password:pw,
-      options:{data:{student_id:id,full_name:name}}
+  $('signupBtn').disabled = true;
+
+  try {
+    const { data, error } = await sb.auth.signUp({
+      email: emailFor(id),
+      password,
+      options: {
+        data: {
+          student_id: id,
+          full_name: name
+        }
+      }
     });
 
-    if(error)throw error;
+    if (error) throw error;
 
-    if(data.session)await sb.auth.signOut();
+    if (data.session) await sb.auth.signOut();
 
-    status('signupStatus',
-      'ثبت‌نام موفق بود. حالا از قسمت ورود به سامانه وارد حساب خود شوید.',
-      'ok');
+    status(
+      'signupStatus',
+      'ثبت‌نام انجام شد. حالا از قسمت ورود وارد حساب خود شوید.',
+      'ok'
+    );
 
-    $('loginStudent').value=id;
-    $('loginPassword').value='';
-  }catch(e){
-    status('signupStatus','ثبت‌نام انجام نشد: '+e.message,'error');
+    $('loginStudent').value = id;
+    $('loginPassword').value = '';
+  } catch (error) {
+    status('signupStatus', 'ثبت‌نام انجام نشد: ' + error.message, 'error');
+  } finally {
+    $('signupBtn').disabled = false;
   }
 };
 
-$('createClassBtn').onclick=async()=>{
+$('createClassBtn').onclick = async () => {
   clearStatus('createStatus');
 
-  const name=$('className').value.trim();
+  const name = $('className').value.trim();
 
-  if(!name){
-    status('createStatus','نام کلاس را وارد کنید.','error');
+  if (!name) {
+    status('createStatus', 'نام کلاس را وارد کنید.', 'error');
     return;
   }
 
-  try{
-    const {data,error}=await sb.rpc('create_class',{p_name:name});
-    if(error)throw error;
+  $('createClassBtn').disabled = true;
 
-    const result=Array.isArray(data)?data[0]:data;
+  try {
+    const { data, error } = await sb.rpc('create_class', {
+      p_name: name
+    });
 
-    currentClass={
-      id:result.class_id,
-      name,
-      class_code:result.class_code
+    if (error) throw error;
+
+    const result = Array.isArray(data) ? data[0] : data;
+
+    currentClass = {
+      id: result.class_id,
+      name: name,
+      class_code: result.class_code
     };
 
-    $('ownerClassInfo').textContent=
-      'کلاس فعال: '+name+' | کد عضویت: '+result.class_code;
+    $('ownerClassInfo').textContent =
+      'کلاس فعال: ' + name +
+      ' | کد عضویت: ' + result.class_code;
 
     $('ownerClassInfo').classList.remove('hidden');
     $('createArea').classList.add('hidden');
 
-    $('classTitle').textContent=name;
-    $('classDescription').textContent=
-      'کد عضویت کلاس: '+result.class_code;
+    $('classTitle').textContent = name;
+    $('classDescription').textContent =
+      'کد عضویت کلاس: ' + result.class_code;
 
     $('classArea').classList.remove('hidden');
 
-    status('createStatus','کلاس با موفقیت ساخته شد.','ok');
-  }catch(e){
-    status('createStatus','ساخت کلاس انجام نشد: '+e.message,'error');
+    status('createStatus', 'کلاس با موفقیت ساخته شد.', 'ok');
+  } catch (error) {
+    status('createStatus', 'ساخت کلاس انجام نشد: ' + error.message, 'error');
+  } finally {
+    $('createClassBtn').disabled = false;
   }
 };
 
-$('joinBtn').onclick=async()=>{
+$('joinBtn').onclick = async () => {
   clearStatus('joinStatus');
 
-  const code=$('classCode').value.trim();
+  const code = $('classCode').value.trim();
 
-  if(!code){
-    status('joinStatus','کد کلاس را وارد کنید.','error');
+  if (!code) {
+    status('joinStatus', 'کد کلاس را وارد کنید.', 'error');
     return;
   }
 
-  try{
-    const {data,error}=await sb.rpc('join_class',{p_code:code});
-    if(error)throw error;
+  $('joinBtn').disabled = true;
 
-    status('joinStatus',data||'عضویت موفق بود.','ok');
+  try {
+    const { data, error } = await sb.rpc('join_class', {
+      p_code: code
+    });
 
-    const {data:m,error:me}=await sb.from('class_members')
+    if (error) throw error;
+
+    const { data: membership, error: memberError } = await sb
+      .from('class_members')
       .select('class_id')
-      .eq('student_id',currentUser.id)
+      .eq('student_id', currentProfile.student_id)
       .limit(1);
 
-    if(me)throw me;
+    if (memberError) throw memberError;
 
-    if(m?.length){
-      const {data:c,error:ce}=await sb.from('classes')
-        .select('id,name')
-        .eq('id',m[0].class_id)
-        .single();
-
-      if(ce)throw ce;
-
-      currentClass=c;
-      $('classTitle').textContent=c.name;
-      $('classDescription').textContent='به کلاس خوش آمدید.';
-      showMemberClass();
+    if (!membership || !membership.length) {
+      throw new Error('عضویت کلاس پیدا نشد.');
     }
-  }catch(e){
-    status('joinStatus',
-      'ورود به کلاس انجام نشد: '+e.message,'error');
+
+    const { data: cls, error: classError } = await sb
+      .from('classes')
+      .select('id,name,class_code')
+      .eq('id', membership[0].class_id)
+      .single();
+
+    if (classError) throw classError;
+
+    currentClass = cls;
+
+    $('classTitle').textContent = cls.name;
+    $('classDescription').textContent = 'به کلاس خوش آمدید.';
+
+    showMemberClass();
+
+    status('joinStatus', data || 'عضویت موفق بود.', 'ok');
+  } catch (error) {
+    status('joinStatus', 'ورود به کلاس انجام نشد: ' + error.message, 'error');
+  } finally {
+    $('joinBtn').disabled = false;
   }
 };
 
-$('logoutBtn').onclick=async()=>{
+$('logoutBtn').onclick = async () => {
   await leaveManager();
 
-  if(memberTimer){
+  if (memberTimer) {
     clearInterval(memberTimer);
-    memberTimer=null;
+    memberTimer = null;
   }
 
-  const {error}=await sb.auth.signOut();
+  const { error } = await sb.auth.signOut();
 
-  if(error){
-    alert('خروج انجام نشد: '+error.message);
+  if (error) {
+    alert('خروج انجام نشد: ' + error.message);
     return;
   }
 
-  currentUser=null;
-  currentProfile=null;
-  currentClass=null;
+  currentUser = null;
+  currentProfile = null;
+  currentClass = null;
+
   showAccount();
 };
 
-sb.auth.getSession().then(({data})=>{
-  if(data.session)enterApp(data.session.user);
-});
-
-sb.auth.onAuthStateChange((event,session)=>{
-  if(event==='SIGNED_OUT'){
-    leaveManager();
-
-    if(memberTimer)clearInterval(memberTimer);
-
-    currentUser=null;
-    currentProfile=null;
-    currentClass=null;
-
-    showAccount();
-  }  
-});
-
-/* =========================
-   تخته وایت‌برد
-========================= */
-
-const fjCanvas =
-  document.getElementById('boardCanvas') ||
-  document.querySelector('#classArea canvas') ||
-  document.getElementById('board');
-
-let fjCtx = fjCanvas ? fjCanvas.getContext('2d') : null;
-let fjDrawing = false;
-
-function fjResizeCanvas() {
-  if (!fjCanvas || !fjCtx) return;
-
-  const rect = fjCanvas.getBoundingClientRect();
-  if (!rect.width || !rect.height) return;
-
-  const oldImage = document.createElement('canvas');
-  oldImage.width = fjCanvas.width;
-  oldImage.height = fjCanvas.height;
-
-  if (oldImage.width && oldImage.height) {
-    oldImage.getContext('2d').drawImage(fjCanvas, 0, 0);
+sb.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    console.warn(error);
+    return;
   }
 
-  const ratio = window.devicePixelRatio || 1;
-  fjCanvas.width = Math.round(rect.width * ratio);
-  fjCanvas.height = Math.round(rect.height * ratio);
+  if (data.session) {
+    enterApp(data.session.user);
+  }
+});
 
-  fjCtx = fjCanvas.getContext('2d');
-  fjCtx.scale(ratio, ratio);
-  fjCtx.lineWidth = 3;
-  fjCtx.lineCap = 'round';
-  fjCtx.lineJoin = 'round';
-  fjCtx.strokeStyle = '#172033';
+sb.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_OUT') {
+    leaveManager();
 
-  if (oldImage.width && oldImage.height) {
-    fjCtx.drawImage(
-      oldImage,
-      0, 0, oldImage.width, oldImage.height,
-      0, 0, rect.width, rect.height
-    );
+    if (memberTimer) {
+      clearInterval(memberTimer);
+      memberTimer = null;
+    }
+
+    currentUser = null;
+    currentProfile = null;
+    currentClass = null;
+
+    showAccount();
+  }
+});// ===============================
+// بخش تماس تصویری LiveKit
+// ===============================
+
+let liveRoom = null;
+let micEnabled = false;
+let cameraEnabled = false;
+
+function setLiveStatus(message) {
+  $('liveStatus').textContent = message;
+}
+
+function addVideoTrack(track, participant, isLocal = false) {
+  const tile = document.createElement('div');
+  tile.className = 'video-tile';
+  tile.dataset.identity = participant.identity;
+
+  const video = track.attach();
+  video.autoplay = true;
+  video.playsInline = true;
+
+  tile.appendChild(video);
+
+  if (isLocal) {
+    $('localVideoTile').replaceWith(tile);
+  } else {
+    $('videoGrid').appendChild(tile);
   }
 }
 
-function fjCanvasPosition(event) {
-  const rect = fjCanvas.getBoundingClientRect();
+function removeParticipantVideo(participant) {
+  document.querySelectorAll('.video-tile').forEach(tile => {
+    if (tile.dataset.identity === participant.identity) {
+      tile.remove();
+    }
+  });
+}
+
+async function joinLiveCall() {
+  if (!currentClass) {
+    setLiveStatus('ابتدا وارد یک کلاس شوید.');
+    return;
+  }
+
+  if (!window.LivekitClient) {
+    setLiveStatus('کتابخانه تماس تصویری بارگذاری نشده است.');
+    return;
+  }
+
+  $('joinCallBtn').disabled = true;
+  setLiveStatus('در حال اتصال به کلاس آنلاین...');
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await sb.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const session = sessionData.session;
+
+    if (!session) {
+      throw new Error('نشست کاربری پیدا نشد. دوباره وارد شوید.');
+    }
+
+    const response = await fetch(
+      SUPABASE_URL + '/functions/v1/livekit-token',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + session.access_token,
+          'apikey': SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({
+          class_id: currentClass.id
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'دریافت مجوز تماس ناموفق بود.');
+    }
+
+    const { Room, RoomEvent, Track } = window.LivekitClient;
+
+    liveRoom = new Room({
+      adaptiveStream: true,
+      dynacast: true
+    });
+
+    liveRoom.on(RoomEvent.TrackSubscribed, (track, publication, participant) => {
+      if (track.kind === Track.Kind.Video) {
+        addVideoTrack(track, participant, false);
+      }
+    });
+
+    liveRoom.on(RoomEvent.TrackUnsubscribed, (track, publication, participant) => {
+      track.detach().forEach(element => element.remove());
+    });
+
+    liveRoom.on(RoomEvent.ParticipantDisconnected, participant => {
+      removeParticipantVideo(participant);
+    });
+
+    liveRoom.on(RoomEvent.Disconnected, () => {
+      setLiveStatus('ارتباط با کلاس قطع شد.');
+    });
+
+    await liveRoom.connect(result.server_url, result.token);
+
+    await liveRoom.localParticipant.setMicrophoneEnabled(true);
+    micEnabled = true;
+
+    try {
+      await liveRoom.localParticipant.setCameraEnabled(true);
+      cameraEnabled = true;
+    } catch (cameraError) {
+      cameraEnabled = false;
+      setLiveStatus('تماس برقرار شد؛ دسترسی دوربین فعال نشد.');
+    }
+
+    const localParticipant = liveRoom.localParticipant;
+
+    localParticipant.videoTrackPublications.forEach(publication => {
+      if (publication.track) {
+        addVideoTrack(publication.track, localParticipant, true);
+      }
+    });
+
+    $('micBtn').disabled = false;
+    $('cameraBtn').disabled = false;
+    $('leaveCallBtn').disabled = false;
+
+    $('joinCallBtn').disabled = true;
+
+    $('micBtn').textContent = 'قطع میکروفون';
+    $('cameraBtn').textContent = cameraEnabled
+      ? 'خاموش‌کردن دوربین'
+      : 'روشن‌کردن دوربین';
+
+    setLiveStatus('با موفقیت به کلاس آنلاین متصل شدید.');
+
+  } catch (error) {
+    console.error(error);
+    setLiveStatus('اتصال ناموفق بود: ' + error.message);
+
+    if (liveRoom) {
+      try {
+        await liveRoom.disconnect();
+      } catch (_) {}
+      liveRoom = null;
+    }
+
+    $('joinCallBtn').disabled = false;
+  }
+}
+
+async function toggleMicrophone() {
+  if (!liveRoom) return;
+
+  try {
+    micEnabled = !micEnabled;
+
+    await liveRoom.localParticipant.setMicrophoneEnabled(micEnabled);
+
+    $('micBtn').textContent = micEnabled
+      ? 'قطع میکروفون'
+      : 'روشن‌کردن میکروفون';
+
+  } catch (error) {
+    micEnabled = !micEnabled;
+    setLiveStatus('تغییر میکروفون انجام نشد: ' + error.message);
+  }
+}
+
+async function toggleCamera() {
+  if (!liveRoom) return;
+
+  try {
+    cameraEnabled = !cameraEnabled;
+
+    await liveRoom.localParticipant.setCameraEnabled(cameraEnabled);
+
+    $('cameraBtn').textContent = cameraEnabled
+      ? 'خاموش‌کردن دوربین'
+      : 'روشن‌کردن دوربین';
+
+  } catch (error) {
+    cameraEnabled = !cameraEnabled;
+    setLiveStatus('تغییر دوربین انجام نشد: ' + error.message);
+  }
+}
+
+async function leaveLiveCall() {
+  if (liveRoom) {
+    try {
+      await liveRoom.disconnect();
+    } catch (error) {
+      console.warn(error);
+    }
+
+    liveRoom = null;
+  }
+
+  $('videoGrid').innerHTML = `
+    <div class="video-tile" id="localVideoTile">
+      <div class="video-placeholder">
+        برای ورود به تماس، دکمه ورود را بزنید.
+      </div>
+    </div>
+  `;
+
+  micEnabled = false;
+  cameraEnabled = false;
+
+  $('joinCallBtn').disabled = false;
+  $('micBtn').disabled = true;
+  $('cameraBtn').disabled = true;
+  $('leaveCallBtn').disabled = true;
+
+  $('micBtn').textContent = 'میکروفون';
+  $('cameraBtn').textContent = 'دوربین';
+
+  setLiveStatus('از تماس خارج شدید.');
+}
+
+$('joinCallBtn').onclick = joinLiveCall;
+$('micBtn').onclick = toggleMicrophone;
+$('cameraBtn').onclick = toggleCamera;
+$('leaveCallBtn').onclick = leaveLiveCall;
+
+
+// ===============================
+// تخته کلاس
+// ===============================
+
+const board = $('board');
+const ctx = board.getContext('2d');
+
+let drawing = false;
+let erasing = false;
+let lastPoint = null;
+
+function resizeBoard() {
+  const oldImage = board.toDataURL();
+
+  const width = board.clientWidth;
+  const height = board.clientHeight;
+
+  if (!width || !height) return;
+
+  board.width = width * window.devicePixelRatio;
+  board.height = height * window.devicePixelRatio;
+
+  ctx.setTransform(
+    window.devicePixelRatio, 0,
+    0, window.devicePixelRatio, 0, 0
+  );
+
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#172033';
+
+  const image = new Image();
+
+  image.onload = () => {
+    ctx.drawImage(image, 0, 0, width, height);
+  };
+
+  image.src = oldImage;
+}
+
+function getBoardPoint(event) {
+  const rect = board.getBoundingClientRect();
+
   return {
     x: event.clientX - rect.left,
     y: event.clientY - rect.top
   };
 }
 
-if (fjCanvas && fjCtx) {
-  fjResizeCanvas();
+board.addEventListener('pointerdown', event => {
+  drawing = true;
+  lastPoint = getBoardPoint(event);
+  board.setPointerCapture(event.pointerId);
+});
 
-  fjCanvas.addEventListener('pointerdown', event => {
-    fjDrawing = true;
-    fjCanvas.setPointerCapture(event.pointerId);
+board.addEventListener('pointermove', event => {
+  if (!drawing || !lastPoint) return;
 
-    const p = fjCanvasPosition(event);
-    fjCtx.beginPath();
-    fjCtx.moveTo(p.x, p.y);
-  });
+  const point = getBoardPoint(event);
 
-  fjCanvas.addEventListener('pointermove', event => {
-    if (!fjDrawing) return;
+  ctx.beginPath();
+  ctx.moveTo(lastPoint.x, lastPoint.y);
+  ctx.lineTo(point.x, point.y);
 
-    const p = fjCanvasPosition(event);
-    fjCtx.lineTo(p.x, p.y);
-    fjCtx.stroke();
-  });
+  ctx.strokeStyle = erasing ? '#ffffff' : '#172033';
+  ctx.lineWidth = erasing ? 22 : 3;
+  ctx.stroke();
 
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(name => {
-    fjCanvas.addEventListener(name, () => {
-      fjDrawing = false;
-      fjCtx.beginPath();
-    });
-  });
+  lastPoint = point;
+});
 
-  window.addEventListener('resize', fjResizeCanvas);
+function stopDrawing() {
+  drawing = false;
+  lastPoint = null;
 }
 
-window.clearBoard = function() {
-  if (!fjCanvas || !fjCtx) return;
-  fjCtx.clearRect(0, 0, fjCanvas.width, fjCanvas.height);
+board.addEventListener('pointerup', stopDrawing);
+board.addEventListener('pointercancel', stopDrawing);
+board.addEventListener('pointerleave', stopDrawing);
+
+$('penBtn').onclick = () => {
+  erasing = false;
+  ctx.strokeStyle = '#172033';
+  ctx.lineWidth = 3;
 };
 
-window.addText = function() {
-  if (!fjCtx || !fjCanvas) return;
+$('eraserBtn').onclick = () => {
+  erasing = true;
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 22;
+};
 
-  const value = prompt('متن موردنظر را وارد کنید:');
+$('clearBoardBtn').onclick = () => {
+  if (!confirm('تمام محتوای تخته پاک شود؟')) return;
+
+  ctx.clearRect(0, 0, board.width, board.height);
+};
+
+$('sendBoardTextBtn').onclick = () => {
+  const value = $('boardTextInput').value.trim();
+
   if (!value) return;
 
-  fjCtx.font = '20px Tahoma';
-  fjCtx.fillStyle = '#172033';
-  fjCtx.fillText(value, 25, 40);
+  ctx.fillStyle = '#172033';
+  ctx.font = '18px Tahoma';
+  ctx.textAlign = 'right';
+
+  const lines = value.split('\n');
+  let y = 35;
+
+  lines.forEach(line => {
+    ctx.fillText(line, board.clientWidth - 15, y);
+    y += 27;
+  });
+
+  $('boardTextInput').value = '';
+};
+
+window.addEventListener('resize', resizeBoard);
+setTimeout(resizeBoard, 300);
+
+
+// ===============================
+// فایل‌های انتخاب‌شده
+// ===============================
+
+$('fileInput').onchange = () => {
+  const files = Array.from($('fileInput').files || []);
+
+  $('fileList').innerHTML = '';
+
+  if (!files.length) {
+    $('fileList').textContent = 'هنوز فایلی انتخاب نشده است.';
+    return;
+  }
+
+  files.forEach(file => {
+    const item = document.createElement('div');
+    item.className = 'file-item';
+
+    const name = document.createElement('strong');
+    name.textContent = file.name;
+
+    const info = document.createElement('div');
+    info.className = 'muted';
+    info.textContent =
+      'حجم: ' + (file.size / 1024).toFixed(1) + ' کیلوبایت';
+
+    item.appendChild(name);
+    item.appendChild(info);
+
+    if (file.type.startsWith('image/')) {
+      const preview = document.createElement('img');
+      preview.src = URL.createObjectURL(file);
+      preview.style.maxWidth = '100%';
+      preview.style.maxHeight = '180px';
+      preview.style.display = 'block';
+      preview.style.marginTop = '8px';
+      item.appendChild(preview);
+    }
+
+    $('fileList').appendChild(item);
+  });
 };
 
 
-/* =========================
-   فایل‌های کلاس
-========================= */
+// ===============================
+// گفت‌وگوی محلی کلاس
+// ===============================
 
-const fjFileInput =
-  document.getElementById('fjFileInput') ||
-  document.querySelector('#classArea input[type="file"]');
+$('sendChatBtn').onclick = () => {
+  const input = $('chatInput');
+  const message = input.value.trim();
 
-const fjFileList =
-  document.getElementById('fjFileList') ||
-  document.getElementById('filelist');
+  if (!message) return;
 
-if (fjFileInput && fjFileList) {
-  fjFileInput.addEventListener('change', () => {
-    Array.from(fjFileInput.files || []).forEach(file => {
-      const item = document.createElement('div');
-      item.className = 'file-item';
-
-      const link = document.createElement('a');
-      link.textContent = file.name;
-      link.href = URL.createObjectURL(file);
-      link.target = '_blank';
-      link.rel = 'noopener';
-
-      item.appendChild(link);
-      fjFileList.appendChild(item);
-    });
-
-    fjFileInput.value = '';
-  });
-}
-
-
-/* =========================
-   اعضای حاضر در کلاس
-   Supabase Presence
-========================= */
-
-let presenceChannel = null;
-let chatChannel = null;
-
-function renderLiveMembers(state) {
-  const container = document.getElementById('fjLiveMembers');
-  const count = document.getElementById('fjLiveCount');
-
-  if (!container || !count) return;
-
-  const people = new Map();
-
-  Object.values(state || {}).forEach(entries => {
-    (entries || []).forEach(person => {
-      if (person.user_id) {
-        people.set(person.user_id, person);
-      }
-    });
-  });
-
-  container.replaceChildren();
-
-  if (!people.size) {
-    container.textContent = 'هنوز کسی در کلاس حضور ندارد.';
-  } else {
-    people.forEach(person => {
-      const item = document.createElement('div');
-      item.className = 'member-item';
-      item.textContent = person.full_name || 'کاربر';
-      container.appendChild(item);
-    });
-  }
-
-  count.textContent = `تعداد افراد حاضر: ${people.size}`;
-}
-
-async function stopPresence() {
-  const oldChannel = presenceChannel;
-  presenceChannel = null;
-
-  if (!oldChannel) return;
-
-  try {
-    await oldChannel.untrack();
-  } catch (error) {}
-
-  try {
-    await sb.removeChannel(oldChannel);
-  } catch (error) {}
-}
-
-async function startPresence() {
-  if (!currentUser || !currentClass || presenceChannel) return;
-
-  const channel = sb.channel(
-    `friendsjob-class-${currentClass.id}`,
-    {
-      config: {
-        presence: {
-          key: currentUser.id
-        }
-      }
-    }
-  );
-
-  presenceChannel = channel;
-
-  channel.on('presence', { event: 'sync' }, () => {
-    if (presenceChannel !== channel) return;
-    renderLiveMembers(channel.presenceState());
-  });
-
-  channel.subscribe(async status => {
-    if (presenceChannel !== channel) return;
-
-    if (status === 'SUBSCRIBED') {
-      await channel.track({
-        user_id: currentUser.id,
-        full_name: currentProfile?.full_name || 'کاربر'
-      });
-    }
-  });
-}
-
-
-/* =========================
-   گفت‌وگوی زنده کلاس
-   Supabase Broadcast
-========================= */
-
-function addChatMessage(message) {
-  const box = document.getElementById('fjChatMessages');
-  if (!box) return;
+  const empty = $('chatMessages').querySelector('.chat-empty');
+  if (empty) empty.remove();
 
   const item = document.createElement('div');
   item.className = 'chat-message';
 
-  const sender = document.createElement('strong');
-  sender.textContent = message.full_name || 'کاربر';
+  const name = document.createElement('strong');
+  name.textContent = currentProfile?.full_name || 'کاربر';
 
   const content = document.createElement('div');
-  content.textContent = message.text || '';
+  content.textContent = message;
 
   const time = document.createElement('small');
-  time.textContent = message.time || '';
+  time.textContent = new Date().toLocaleTimeString('fa-IR');
 
-  item.append(sender, content, time);
-  box.appendChild(item);
-  box.scrollTop = box.scrollHeight;
-}
+  item.appendChild(name);
+  item.appendChild(content);
+  item.appendChild(time);
 
-function setChatStatus(message) {
-  const status = document.getElementById('fjChatStatus');
-  if (status) status.textContent = message;
-}
+  $('chatMessages').appendChild(item);
 
-async function stopChat() {
-  const oldChannel = chatChannel;
-  chatChannel = null;
+  $('chatMessages').scrollTop =
+    $('chatMessages').scrollHeight;
 
-  if (!oldChannel) return;
+  input.value = '';
+};
 
-  try {
-    await sb.removeChannel(oldChannel);
-  } catch (error) {}
-}
-
-async function startChat() {
-  if (!currentUser || !currentClass || chatChannel) return;
-
-  const channel = sb.channel(
-    `friendsjob-chat-${currentClass.id}`
-  );
-
-  chatChannel = channel;
-
-  channel.on('broadcast', { event: 'new-message' }, ({ payload }) => {
-    if (chatChannel !== channel) return;
-    if (!payload || payload.user_id === currentUser.id) return;
-
-    addChatMessage(payload);
-  });
-
-  channel.subscribe(status => {
-    if (chatChannel !== channel) return;
-
-    if (status === 'SUBSCRIBED') {
-      setChatStatus('گفت‌وگو متصل است.');
-    } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-      setChatStatus('اتصال گفت‌وگو برقرار نشد.');
-    }
-  });
-}
-
-async function sendChatMessage() {
-  const input = document.getElementById('fjChatInput');
-  if (!input || !chatChannel || !currentUser) return;
-
-  const messageText = input.value.trim();
-  if (!messageText) return;
-
-  const message = {
-    user_id: currentUser.id,
-    full_name: currentProfile?.full_name || 'کاربر',
-    text: messageText,
-    time: new Date().toLocaleTimeString('fa-IR', {
-      hour: '2-digit',
-      minute: '2-digit'
-    })
-  };
-
-  const channel = chatChannel;
-
-  try {
-    const result = await channel.send({
-      type: 'broadcast',
-      event: 'new-message',
-      payload: message
-    });
-
-    if (result !== 'ok') {
-      setChatStatus('ارسال پیام انجام نشد.');
-      return;
-    }
-
-    if (chatChannel !== channel) return;
-
-    addChatMessage(message);
-    input.value = '';
-    setChatStatus('پیام ارسال شد.');
-  } catch (error) {
-    setChatStatus('خطا در ارسال پیام.');
+$('chatInput').addEventListener('keydown', event => {
+  if (event.key === 'Enter') {
+    $('sendChatBtn').click();
   }
-}
-
-const fjChatSend = document.getElementById('fjChatSend');
-const fjChatInput = document.getElementById('fjChatInput');
-
-if (fjChatSend) {
-  fjChatSend.addEventListener('click', sendChatMessage);
-}
-
-if (fjChatInput) {
-  fjChatInput.addEventListener('keydown', event => {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      sendChatMessage();
-    }
-  });
-}
+});
 
 
-/* =========================
-   کنترل اتصال‌ها هنگام ورود
-   و خروج از کلاس
-========================= */
+// ===============================
+// خروج از کلاس
+// ===============================
 
-function syncRealtime() {
-  const area = document.getElementById('classArea');
+$('exitClassBtn').onclick = async () => {
+  await leaveLiveCall();
 
-  if (!area || area.classList.contains('hidden') ||
-      !currentUser || !currentClass) {
-    stopPresence();
-    stopChat();
-    return;
+  if (currentProfile?.role === 'owner') {
+    $('classArea').classList.add('hidden');
+    $('ownerArea').classList.remove('hidden');
+  } else {
+    currentClass = null;
+    showWait();
+    await memberStatusLoop();
   }
+};
 
-  startPresence();
-  startChat();
-}
-
-const fjClassArea = document.getElementById('classArea');
-
-if (fjClassArea) {
-  const observer = new MutationObserver(syncRealtime);
-
-  observer.observe(fjClassArea, {
-    attributes: true,
-    attributeFilter: ['class']
-  });
-
-  syncRealtime();
-}
+window.addEventListener('beforeunload', () => {
+  if (liveRoom) {
+    liveRoom.disconnect();
+  }
+});
 
 </script>
 </body>
